@@ -1,0 +1,1622 @@
+{
+  "MSWDC": [
+    {
+      "part_no": "J000",
+      "size": "WN M11 B11 J000 WH",
+      "price": 100.0
+    },
+    {
+      "part_no": "J00M",
+      "size": "WN M11 B11 J00M WH",
+      "price": 100.0
+    },
+    {
+      "part_no": "J00",
+      "size": "WN M11 B11 J00 WH",
+      "price": 100.0
+    },
+    {
+      "part_no": "N/A",
+      "size": "WN M11 B11 J0 WH",
+      "price": 11.5
+    },
+    {
+      "part_no": "J100S",
+      "size": "WN M11 B11 J100S WH",
+      "price": 11.5
+    },
+    {
+      "part_no": "J0X",
+      "size": "WN M11 B11 J0X WH",
+      "price": 11.5
+    },
+    {
+      "part_no": "J1A",
+      "size": "WN M11 B11 J1A WH",
+      "price": 12.5
+    },
+    {
+      "part_no": "J137S",
+      "size": "WN M11 B11 J137S WH",
+      "price": 12.5
+    },
+    {
+      "part_no": "N/A",
+      "size": "WN M11 B11 J1 WH",
+      "price": 14.0
+    },
+    {
+      "part_no": "J1X",
+      "size": "WN M11 B11 J1X WH",
+      "price": 14.0
+    },
+    {
+      "part_no": "J45A",
+      "size": "WN M11 B11 J45A WH",
+      "price": 14.0
+    },
+    {
+      "part_no": "J2A",
+      "size": "WN M11 B11 J2A WH",
+      "price": 15.0
+    },
+    {
+      "part_no": "N/A",
+      "size": "WN M11 B11 J2 WH",
+      "price": 18.0
+    },
+    {
+      "part_no": "J2X",
+      "size": "WN M11 B11 J2X WH",
+      "price": 18.0
+    },
+    {
+      "part_no": "J65A",
+      "size": "WN M11 B11 J65A",
+      "price": 18.0
+    },
+    {
+      "part_no": "N/A",
+      "size": "WN M11 B11 J3 WH",
+      "price": 21.0
+    },
+    {
+      "part_no": "J75A",
+      "size": "WN M11 B11 J75A WH",
+      "price": 21.0
+    },
+    {
+      "part_no": "J3X",
+      "size": "WN M11 B11 J3X WH",
+      "price": 21.0
+    },
+    {
+      "part_no": "N/A",
+      "size": "WN M11 B11 J4 WH",
+      "price": 23.5
+    },
+    {
+      "part_no": "J4X",
+      "size": "WN M11 B11 J4X WH",
+      "price": 23.5
+    },
+    {
+      "part_no": "J110A",
+      "size": "WN M11 B11 J110A WH",
+      "price": 32.0
+    },
+    {
+      "part_no": "N/A",
+      "size": "WN M11 B11 J5 WH",
+      "price": 32.0
+    },
+    {
+      "part_no": "J5X",
+      "size": "WN M11 B11 J5X WH",
+      "price": 32.0
+    },
+    {
+      "part_no": "N/A",
+      "size": "WN M11 B11 J6 WH",
+      "price": 35.0
+    },
+    {
+      "part_no": "J140A",
+      "size": "WN M11 B11 J140A WH",
+      "price": 35.0
+    },
+    {
+      "part_no": "J575S",
+      "size": "WN M11 B11 J575S WH",
+      "price": 35.0
+    },
+    {
+      "part_no": "J150A",
+      "size": "WN M11 B11 J150A WH",
+      "price": 35.0
+    },
+    {
+      "part_no": "J6X",
+      "size": "WN M11 B11 J6X WH",
+      "price": 35.0
+    },
+    {
+      "part_no": "N/A",
+      "size": "WN M11 B11 J7 WH",
+      "price": 48.0
+    },
+    {
+      "part_no": "N/A",
+      "size": "WN M11 B11 J8 WH",
+      "price": 54.0
+    },
+    {
+      "part_no": "N/A",
+      "size": "WN M11 B11 J9 WH",
+      "price": 54.0
+    },
+    {
+      "part_no": "J10",
+      "size": "WN M11 B11 J10 WH",
+      "price": 60.0
+    },
+    {
+      "part_no": "J11",
+      "size": "WN M11 B11 J11 WH",
+      "price": 60.0
+    },
+    {
+      "part_no": "J12",
+      "size": "WN M11 B11 J12 WH",
+      "price": 65.0
+    },
+    {
+      "part_no": "J13",
+      "size": "WN M11 B11 J13 WH",
+      "price": 74.0
+    },
+    {
+      "part_no": "J14",
+      "size": "WN M11 B11 J14 WH",
+      "price": 77.0
+    },
+    {
+      "part_no": "J15",
+      "size": "WN M11 B11 J15 WH",
+      "price": 91.0
+    },
+    {
+      "part_no": "J16",
+      "size": "WN M11 B11 J16 WH",
+      "price": 95.0
+    },
+    {
+      "part_no": "J18",
+      "size": "WN M11 B11 J18",
+      "price": 110.0
+    },
+    {
+      "part_no": "J19",
+      "size": "WN M11 B11 J19",
+      "price": 116.0
+    },
+    {
+      "part_no": "J20",
+      "size": "WN M11 B11 J20",
+      "price": 116.0
+    },
+    {
+      "part_no": "J21",
+      "size": "WN M11 B11 J21",
+      "price": 125.0
+    },
+    {
+      "part_no": "J22",
+      "size": "WN M11 B11 J22 WH",
+      "price": 125.0
+    },
+    {
+      "part_no": "J23",
+      "size": "WN M11 B11 J23",
+      "price": 138.0
+    },
+    {
+      "part_no": "J24",
+      "size": "WN M11 B11 J24",
+      "price": 138.0
+    },
+    {
+      "part_no": "J25",
+      "size": "WN M11 B11 J25",
+      "price": 145.0
+    },
+    {
+      "part_no": "J26",
+      "size": "WN M11 B11 J26",
+      "price": 145.0
+    },
+    {
+      "part_no": "J27",
+      "size": "WN M11 B11 J27",
+      "price": 145.0
+    },
+    {
+      "part_no": "J28",
+      "size": "WN M11 B11 J28",
+      "price": 155.0
+    },
+    {
+      "part_no": "J30",
+      "size": "WN M11 B11 J30",
+      "price": 160.0
+    },
+    {
+      "part_no": "J32",
+      "size": "WN M11 B11 J32",
+      "price": 165.0
+    }
+  ],
+  "SLTB": [
+    {
+      "part_no": "TS M05 B08 38",
+      "size": "S L T B  3 8",
+      "price": 88.0
+    },
+    {
+      "part_no": "TS M05 B08 40",
+      "size": "S L T B  4 0",
+      "price": 90.0
+    },
+    {
+      "part_no": "TS M05 B08 46",
+      "size": "S L T B  4 6",
+      "price": 93.0
+    },
+    {
+      "part_no": "TS M05 B08 48",
+      "size": "S L T B  4 8",
+      "price": 96.0
+    },
+    {
+      "part_no": "TS M05 B08 54",
+      "size": "S L T B  5 4",
+      "price": 96.0
+    },
+    {
+      "part_no": "TS M05 B08 56",
+      "size": "S L T B  5 6",
+      "price": 97.0
+    },
+    {
+      "part_no": "TS M05 B08 60",
+      "size": "S L T B  6 0",
+      "price": 90.0
+    },
+    {
+      "part_no": "TS M05 B08 62",
+      "size": "S L T B  6 2",
+      "price": 101.0
+    },
+    {
+      "part_no": "TS M05 B08 64",
+      "size": "S L T B  6 4",
+      "price": 101.0
+    },
+    {
+      "part_no": "TS M05 B08 66",
+      "size": "S L T B  6 6",
+      "price": 101.0
+    },
+    {
+      "part_no": "TS M05 B08 68",
+      "size": "S L T B  6 8",
+      "price": 107.0
+    },
+    {
+      "part_no": "TS M05 B08 70",
+      "size": "S L T B  7 0",
+      "price": 107.0
+    },
+    {
+      "part_no": "TS M05 B08 72",
+      "size": "S L T B  7 2",
+      "price": 105.0
+    },
+    {
+      "part_no": "TS M05 B08 76",
+      "size": "S L T B  7 6",
+      "price": 107.0
+    },
+    {
+      "part_no": "TS M05 B08 78",
+      "size": "S L T B  7 8",
+      "price": 109.0
+    },
+    {
+      "part_no": "TS M05 B08 84",
+      "size": "S L T B  8 4",
+      "price": 109.0
+    },
+    {
+      "part_no": "TS M05 B08 86",
+      "size": "S L T B  8 6",
+      "price": 109.0
+    },
+    {
+      "part_no": "TS M05 B08 88",
+      "size": "S L T B  8 8",
+      "price": 109.0
+    },
+    {
+      "part_no": "TS M05 B08 90",
+      "size": "S L T B  9 0",
+      "price": 111.0
+    },
+    {
+      "part_no": "TS M05 B08 94",
+      "size": "S L T B  9 4",
+      "price": 111.0
+    },
+    {
+      "part_no": "TS M05 B08 96",
+      "size": "S L T B  9 6",
+      "price": 111.0
+    },
+    {
+      "part_no": "TS M05 B08 102",
+      "size": "S L T B  1 0 2",
+      "price": 111.0
+    },
+    {
+      "part_no": "TS M05 B08 104",
+      "size": "S L T B  1 0 4",
+      "price": 114.0
+    },
+    {
+      "part_no": "TS M05 B08 110",
+      "size": "S L T B  1 1 0",
+      "price": 114.0
+    },
+    {
+      "part_no": "TS M05 B08 112",
+      "size": "S L T B  1 1 2",
+      "price": 114.0
+    },
+    {
+      "part_no": "TS M05 B08 114",
+      "size": "S L T B  1 1 4",
+      "price": 119.0
+    },
+    {
+      "part_no": "TS M05 B08 116",
+      "size": "S L T B  1 1 6",
+      "price": 127.0
+    },
+    {
+      "part_no": "TS M05 B08 118",
+      "size": "S L T B  1 1 8",
+      "price": 127.0
+    },
+    {
+      "part_no": "TS M05 B08 120",
+      "size": "S L T B  1 2 0",
+      "price": 130.0
+    },
+    {
+      "part_no": "TS M05 B08 124",
+      "size": "S L T B  1 2 4",
+      "price": 130.0
+    },
+    {
+      "part_no": "TS M05 B08 122",
+      "size": "S L T B  1 2 2",
+      "price": 130.0
+    },
+    {
+      "part_no": "TS M05 B08 126",
+      "size": "S L T B  1 2 6",
+      "price": 133.0
+    },
+    {
+      "part_no": "TS M05 B08 128",
+      "size": "S L T B  1 2 8",
+      "price": 133.0
+    },
+    {
+      "part_no": "TS M05 B08 134",
+      "size": "S L T B  1 3 4",
+      "price": 135.0
+    },
+    {
+      "part_no": "TS M05 B08 136",
+      "size": "S L T B  1 3 6",
+      "price": 135.0
+    },
+    {
+      "part_no": "TS M05 B08 142",
+      "size": "S L T B  1 4 2",
+      "price": 135.0
+    },
+    {
+      "part_no": "TS M05 B08 144",
+      "size": "S L T B  1 4 4",
+      "price": 135.0
+    },
+    {
+      "part_no": "TS M05 B08 148",
+      "size": "S L T B  1 4 8",
+      "price": 135.0
+    },
+    {
+      "part_no": "TS M05 B08 150",
+      "size": "S L T B  1 5 0",
+      "price": 130.0
+    },
+    {
+      "part_no": "TS M05 B08 152",
+      "size": "S L T B  1 5 2",
+      "price": 130.0
+    },
+    {
+      "part_no": "TS M05 B08 154",
+      "size": "S L T B  1 5 4",
+      "price": 130.0
+    },
+    {
+      "part_no": "TS M05 B08 156",
+      "size": "S L T B  1 5 6",
+      "price": 130.0
+    }
+  ],
+  "SSWD": [
+    {
+      "part_no": "J000",
+      "size": "WP M01 B01 J000 WH",
+      "price": 27.0
+    },
+    {
+      "part_no": "J00M",
+      "size": "WP M01 B01 J00M WH",
+      "price": 16.0
+    },
+    {
+      "part_no": "J00",
+      "size": "WP M01 B01 J00 WH",
+      "price": 20.0
+    },
+    {
+      "part_no": "N/A",
+      "size": "WP M01 B01 J0 WH",
+      "price": 22.0
+    },
+    {
+      "part_no": "J100S",
+      "size": "WP M01 B01 J100S WH",
+      "price": 25.0
+    },
+    {
+      "part_no": "J0X",
+      "size": "WP M01 B01 J0X WH",
+      "price": 28.0
+    },
+    {
+      "part_no": "J1A",
+      "size": "WP M01 B01 J1A WH",
+      "price": 30.0
+    },
+    {
+      "part_no": "J137S",
+      "size": "WP M01 B01 J137S WH",
+      "price": 35.0
+    },
+    {
+      "part_no": "N/A",
+      "size": "WP M01 B01 J1 WH",
+      "price": 38.0
+    },
+    {
+      "part_no": "J1X",
+      "size": "WP M01 B01 J1X WH",
+      "price": 40.0
+    },
+    {
+      "part_no": "J45A",
+      "size": "WP M01 B01 J45A WH",
+      "price": 45.0
+    },
+    {
+      "part_no": "J2A",
+      "size": "WP M01 B01 J2A WH",
+      "price": 50.0
+    },
+    {
+      "part_no": "N/A",
+      "size": "WP M01 B01 J2 WH",
+      "price": 55.0
+    },
+    {
+      "part_no": "J2X",
+      "size": "WP M01 B01 J2X WH",
+      "price": 60.0
+    },
+    {
+      "part_no": "J65A",
+      "size": "WP M01 B01 J65A WH",
+      "price": 37.0
+    },
+    {
+      "part_no": "N/A",
+      "size": "WP M01 B01 J3 WH",
+      "price": 70.0
+    },
+    {
+      "part_no": "J75A",
+      "size": "WP M01 B01 J75A WH",
+      "price": 75.0
+    },
+    {
+      "part_no": "J3X",
+      "size": "WP M01 B01 J3X WH",
+      "price": 80.0
+    },
+    {
+      "part_no": "N/A",
+      "size": "WP M01 B01 J4 WH",
+      "price": 90.0
+    },
+    {
+      "part_no": "J4X",
+      "size": "WP M01 B01 J4X WH",
+      "price": 100.0
+    },
+    {
+      "part_no": "J110A",
+      "size": "WP M01 B01 J110A WH",
+      "price": 110.0
+    },
+    {
+      "part_no": "N/A",
+      "size": "WP M01 B01 J5 WH",
+      "price": 115.0
+    },
+    {
+      "part_no": "J5X",
+      "size": "WP M01 B01 J5X WH",
+      "price": 120.0
+    },
+    {
+      "part_no": "N/A",
+      "size": "WP M01 B01 J6 WH",
+      "price": 130.0
+    },
+    {
+      "part_no": "J140A",
+      "size": "WP M01 B01 J140A WH",
+      "price": 140.0
+    },
+    {
+      "part_no": "J575S",
+      "size": "WP M01 B01 J575S WH",
+      "price": 145.0
+    },
+    {
+      "part_no": "J150A",
+      "size": "WP M01 B01 J150A WH",
+      "price": 150.0
+    },
+    {
+      "part_no": "J6X",
+      "size": "WP M01 B01 J6X WH",
+      "price": 160.0
+    },
+    {
+      "part_no": "N/A",
+      "size": "WP M01 B01 J7 WH",
+      "price": 177.79999999999998
+    },
+    {
+      "part_no": "N/A",
+      "size": "WP M01 B01 J8 WH",
+      "price": 203.2
+    },
+    {
+      "part_no": "N/A",
+      "size": "WP M01 B01 J9 WH",
+      "price": 228.6
+    },
+    {
+      "part_no": "J10",
+      "size": "WP M01 B01 J10 WH",
+      "price": 254.0
+    },
+    {
+      "part_no": "J11",
+      "size": "WP M01 B01 J11 WH",
+      "price": 279.4
+    },
+    {
+      "part_no": "J12",
+      "size": "WP M01 B01 J12 WH",
+      "price": 304.79999999999995
+    },
+    {
+      "part_no": "J13",
+      "size": "WP M01 B01 J13 WH",
+      "price": 330.2
+    },
+    {
+      "part_no": "J14",
+      "size": "WP M01 B01 J14",
+      "price": 355.59999999999997
+    },
+    {
+      "part_no": "J15",
+      "size": "WP M01 B01 J15 WH",
+      "price": 381.0
+    },
+    {
+      "part_no": "J16",
+      "size": "WP M01 B01 J16 WH",
+      "price": 406.4
+    },
+    {
+      "part_no": "J17",
+      "size": "WP M01 B01 J17 WH",
+      "price": 431.79999999999995
+    },
+    {
+      "part_no": "J18",
+      "size": "WP M01 B01 J18 WH",
+      "price": 457.2
+    },
+    {
+      "part_no": "J19",
+      "size": "WP M01 B01 J19",
+      "price": 482.59999999999997
+    },
+    {
+      "part_no": "J20",
+      "size": "WP M01 B01 J20 WH",
+      "price": 508.0
+    },
+    {
+      "part_no": "J21",
+      "size": "WP M01 B01 J21",
+      "price": 533.4
+    },
+    {
+      "part_no": "J22",
+      "size": "WP M01 B01 J22 WH",
+      "price": 558.8
+    },
+    {
+      "part_no": "J23",
+      "size": "WP M01 B01 J23",
+      "price": 584.1999999999999
+    },
+    {
+      "part_no": "J24",
+      "size": "WP M01 B01 J24",
+      "price": 609.5999999999999
+    },
+    {
+      "part_no": "J26",
+      "size": "WP M01 B01 J26",
+      "price": 660.4
+    },
+    {
+      "part_no": "J28",
+      "size": "WP M01 B01 J28",
+      "price": 711.1999999999999
+    },
+    {
+      "part_no": "J30",
+      "size": "WP M01 B01 J30",
+      "price": 762.0
+    },
+    {
+      "part_no": "J32",
+      "size": "WP M01 B01 J32",
+      "price": 812.8
+    },
+    {
+      "part_no": "J34",
+      "size": "WP M01 B01 J34",
+      "price": 863.5999999999999
+    },
+    {
+      "part_no": "J36",
+      "size": "WP M01 B01 J36",
+      "price": 914.4
+    },
+    {
+      "part_no": "J40",
+      "size": "WP M01 B01 J40",
+      "price": 260.0
+    }
+  ],
+  "TBOLT": [
+    {
+      "part_no": "TX M05 B06 24 WH",
+      "size": "19mm Bandwidth",
+      "price": 41.4
+    },
+    {
+      "part_no": "TX M05 B06 26 WH",
+      "size": "19mm Bandwidth",
+      "price": 42.5
+    },
+    {
+      "part_no": "TX M05 B06 28 WH",
+      "size": "19mm Bandwidth",
+      "price": 44.5
+    },
+    {
+      "part_no": "TX M05 B06 30 WH",
+      "size": "19mm Bandwidth",
+      "price": 52.4
+    },
+    {
+      "part_no": "TX M05 B06 32 WH",
+      "size": "19mm Bandwidth",
+      "price": 47.6
+    },
+    {
+      "part_no": "TX M05 B06 34 WH",
+      "size": "19mm Bandwidth",
+      "price": 49.2
+    },
+    {
+      "part_no": "TX M05 B06 36 WH",
+      "size": "19mm Bandwidth",
+      "price": 58.7
+    },
+    {
+      "part_no": "TX M05 B06 38 WH",
+      "size": "19mm Bandwidth",
+      "price": 52.4
+    },
+    {
+      "part_no": "TX M05 B06 40 WH",
+      "size": "19mm Bandwidth",
+      "price": 54.0
+    },
+    {
+      "part_no": "TX M05 B06 42 WH",
+      "size": "19mm Bandwidth",
+      "price": 63.5
+    },
+    {
+      "part_no": "TX M05 B06 44 WH",
+      "size": "19mm Bandwidth",
+      "price": 65.1
+    },
+    {
+      "part_no": "TX M05 B06 46 WH",
+      "size": "19mm Bandwidth",
+      "price": 58.7
+    },
+    {
+      "part_no": "TX M05 B06 48 WH",
+      "size": "19mm Bandwidth",
+      "price": 60.3
+    },
+    {
+      "part_no": "TX M05 B06 50 WH",
+      "size": "19mm Bandwidth",
+      "price": 69.9
+    },
+    {
+      "part_no": "TX M05 B06 52 WH",
+      "size": "19mm Bandwidth",
+      "price": 71.4
+    },
+    {
+      "part_no": "TX M05 B06 54 WH",
+      "size": "19mm Bandwidth",
+      "price": 65.1
+    },
+    {
+      "part_no": "TX M05 B06 56 WH",
+      "size": "19mm Bandwidth",
+      "price": 66.7
+    },
+    {
+      "part_no": "TX M05 B06 58 WH",
+      "size": "19mm Bandwidth",
+      "price": 76.2
+    },
+    {
+      "part_no": "TX M05 B06 60 WH",
+      "size": "19mm Bandwidth",
+      "price": 69.9
+    },
+    {
+      "part_no": "TX M05 B06 62 WH",
+      "size": "19mm Bandwidth",
+      "price": 71.4
+    },
+    {
+      "part_no": "TX M05 B06 64 WH",
+      "size": "19mm Bandwidth",
+      "price": 73.0
+    },
+    {
+      "part_no": "TX M05 B06 66 WH",
+      "size": "19mm Bandwidth",
+      "price": 74.6
+    },
+    {
+      "part_no": "TX M05 B06 68 WH",
+      "size": "19mm Bandwidth",
+      "price": 76.2
+    },
+    {
+      "part_no": "TX M05 B06 70 WH",
+      "size": "19mm Bandwidth",
+      "price": 77.8
+    },
+    {
+      "part_no": "TX M05 B06 72 WH",
+      "size": "19mm Bandwidth",
+      "price": 79.4
+    },
+    {
+      "part_no": "TX M05 B06 74 WH",
+      "size": "19mm Bandwidth",
+      "price": 81.0
+    },
+    {
+      "part_no": "TX M05 B06 76 WH",
+      "size": "19mm Bandwidth",
+      "price": 82.6
+    },
+    {
+      "part_no": "TX M05 B06 78 WH",
+      "size": "19mm Bandwidth",
+      "price": 84.1
+    },
+    {
+      "part_no": "TX M05 B06 80 WH",
+      "size": "19mm Bandwidth",
+      "price": 85.7
+    },
+    {
+      "part_no": "TX M05 B06 82 WH",
+      "size": "19mm Bandwidth",
+      "price": 87.3
+    },
+    {
+      "part_no": "TX M05 B06 84 WH",
+      "size": "19mm Bandwidth",
+      "price": 88.9
+    },
+    {
+      "part_no": "TX M05 B06 86 WH",
+      "size": "19mm Bandwidth",
+      "price": 90.5
+    },
+    {
+      "part_no": "TX M05 B06 88 WH",
+      "size": "19mm Bandwidth",
+      "price": 92.1
+    },
+    {
+      "part_no": "TX M05 B06 90 WH",
+      "size": "19mm Bandwidth",
+      "price": 93.7
+    },
+    {
+      "part_no": "TX M05 B06 92 WH",
+      "size": "19mm Bandwidth",
+      "price": 95.3
+    },
+    {
+      "part_no": "TX M05 B06 94 WH",
+      "size": "19mm Bandwidth",
+      "price": 96.8
+    },
+    {
+      "part_no": "TX M05 B06 96 WH",
+      "size": "19mm Bandwidth",
+      "price": 98.4
+    },
+    {
+      "part_no": "TX M05 B06 98 WH",
+      "size": "19mm Bandwidth",
+      "price": 100.0
+    },
+    {
+      "part_no": "TX M05 B06 100 WH",
+      "size": "19mm Bandwidth",
+      "price": 101.6
+    },
+    {
+      "part_no": "TX M05 B06 102 WH",
+      "size": "19mm Bandwidth",
+      "price": 103.2
+    },
+    {
+      "part_no": "TX M05 B06 104 WH",
+      "size": "19mm Bandwidth",
+      "price": 104.8
+    },
+    {
+      "part_no": "TX M05 B06 106 WH",
+      "size": "19mm Bandwidth",
+      "price": 106.4
+    },
+    {
+      "part_no": "TX M05 B06 108 WH",
+      "size": "19mm Bandwidth",
+      "price": 108.0
+    },
+    {
+      "part_no": "TX M05 B06 110 WH",
+      "size": "19mm Bandwidth",
+      "price": 109.5
+    },
+    {
+      "part_no": "TX M05 B06 112 WH",
+      "size": "19mm Bandwidth",
+      "price": 111.1
+    },
+    {
+      "part_no": "TX M05 B06 114 WH",
+      "size": "19mm Bandwidth",
+      "price": 112.7
+    },
+    {
+      "part_no": "TX M05 B06 116 WH",
+      "size": "19mm Bandwidth",
+      "price": 114.3
+    },
+    {
+      "part_no": "TX M05 B06 118 WH",
+      "size": "19mm Bandwidth",
+      "price": 115.9
+    },
+    {
+      "part_no": "TX M05 B06 120 WH",
+      "size": "19mm Bandwidth",
+      "price": 117.5
+    },
+    {
+      "part_no": "TX M05 B06 122 WH",
+      "size": "19mm Bandwidth",
+      "price": 119.1
+    },
+    {
+      "part_no": "TX M05 B06 124 WH",
+      "size": "19mm Bandwidth",
+      "price": 120.7
+    },
+    {
+      "part_no": "TX M05 B06 126 WH",
+      "size": "19mm Bandwidth",
+      "price": 122.2
+    },
+    {
+      "part_no": "TX M05 B06 128 WH",
+      "size": "19mm Bandwidth",
+      "price": 123.8
+    },
+    {
+      "part_no": "TX M05 B06 130 WH",
+      "size": "19mm Bandwidth",
+      "price": 125.4
+    },
+    {
+      "part_no": "TX M05 B06 132 WH",
+      "size": "19mm Bandwidth",
+      "price": 127.0
+    },
+    {
+      "part_no": "TX M05 B06 134 WH",
+      "size": "19mm Bandwidth",
+      "price": 128.6
+    },
+    {
+      "part_no": "TX M05 B06 136 WH",
+      "size": "19mm Bandwidth",
+      "price": 130.2
+    },
+    {
+      "part_no": "TX M05 B06 138 WH",
+      "size": "19mm Bandwidth",
+      "price": 131.8
+    },
+    {
+      "part_no": "TX M05 B06 140 WH",
+      "size": "19mm Bandwidth",
+      "price": 133.4
+    },
+    {
+      "part_no": "TX M05 B06 142 WH",
+      "size": "19mm Bandwidth",
+      "price": 134.9
+    },
+    {
+      "part_no": "TX M05 B06 144 WH",
+      "size": "19mm Bandwidth",
+      "price": 136.5
+    },
+    {
+      "part_no": "TX M05 B06 146 WH",
+      "size": "19mm Bandwidth",
+      "price": 138.1
+    },
+    {
+      "part_no": "TX M05 B06 148 WH",
+      "size": "19mm Bandwidth",
+      "price": 139.7
+    },
+    {
+      "part_no": "TX M05 B06 150 WH",
+      "size": "19mm Bandwidth",
+      "price": 141.3
+    },
+    {
+      "part_no": "TX M05 B06 152 WH",
+      "size": "19mm Bandwidth",
+      "price": 142.9
+    },
+    {
+      "part_no": "TX M05 B06 154 WH",
+      "size": "19mm Bandwidth",
+      "price": 144.5
+    },
+    {
+      "part_no": "TX M05 B06 156 WH",
+      "size": "19mm Bandwidth",
+      "price": 146.1
+    },
+    {
+      "part_no": "TX M05 B06 158 WH",
+      "size": "19mm Bandwidth",
+      "price": 147.6
+    },
+    {
+      "part_no": "TX M05 B06 160 WH",
+      "size": "19mm Bandwidth",
+      "price": 149.2
+    },
+    {
+      "part_no": "TX M05 B06 162 WH",
+      "size": "19mm Bandwidth",
+      "price": 150.8
+    },
+    {
+      "part_no": "TX M05 B06 164 WH",
+      "size": "19mm Bandwidth",
+      "price": 152.4
+    },
+    {
+      "part_no": "TX M05 B06 166 WH",
+      "size": "19mm Bandwidth",
+      "price": 154.0
+    },
+    {
+      "part_no": "TX M05 B06 168 WH",
+      "size": "19mm Bandwidth",
+      "price": 155.6
+    },
+    {
+      "part_no": "TX M05 B06 170 WH",
+      "size": "19mm Bandwidth",
+      "price": 157.2
+    },
+    {
+      "part_no": "TX M05 B06 172 WH",
+      "size": "19mm Bandwidth",
+      "price": 158.8
+    },
+    {
+      "part_no": "TX M05 B06 174 WH",
+      "size": "19mm Bandwidth",
+      "price": 160.3
+    },
+    {
+      "part_no": "TX M05 B06 176 WH",
+      "size": "19mm Bandwidth",
+      "price": 161.9
+    },
+    {
+      "part_no": "TX M05 B06 178 WH",
+      "size": "19mm Bandwidth",
+      "price": 163.5
+    },
+    {
+      "part_no": "TX M05 B06 180 WH",
+      "size": "19mm Bandwidth",
+      "price": 165.0
+    },
+    {
+      "part_no": "TX M05 B06 182 WH",
+      "size": "19mm Bandwidth",
+      "price": 166.7
+    },
+    {
+      "part_no": "TX M05 B06 184 WH",
+      "size": "19mm Bandwidth",
+      "price": 168.3
+    },
+    {
+      "part_no": "TX M05 B06 186 WH",
+      "size": "19mm Bandwidth",
+      "price": 169.9
+    },
+    {
+      "part_no": "TX M05 B06 188 WH",
+      "size": "19mm Bandwidth",
+      "price": 171.5
+    },
+    {
+      "part_no": "TX M05 B06 190 WH",
+      "size": "19mm Bandwidth",
+      "price": 173.0
+    },
+    {
+      "part_no": "TX M05 B06 192 WH",
+      "size": "19mm Bandwidth",
+      "price": 174.6
+    },
+    {
+      "part_no": "TX M05 B06 194 WH",
+      "size": "19mm Bandwidth",
+      "price": 176.2
+    },
+    {
+      "part_no": "TX M05 B06 196 WH",
+      "size": "19mm Bandwidth",
+      "price": 177.8
+    },
+    {
+      "part_no": "TX M05 B06 198 WH",
+      "size": "19mm Bandwidth",
+      "price": 179.4
+    },
+    {
+      "part_no": "TX M05 B06 200 WH",
+      "size": "19mm Bandwidth",
+      "price": 181.0
+    },
+    {
+      "part_no": "TX M05 B06 204 WH",
+      "size": "19mm Bandwidth",
+      "price": 184.2
+    },
+    {
+      "part_no": "TX M05 B06 206 WH",
+      "size": "19mm Bandwidth",
+      "price": 185.7
+    },
+    {
+      "part_no": "TX M05 B06 214 WH",
+      "size": "19mm Bandwidth",
+      "price": 192.1
+    },
+    {
+      "part_no": "TX M05 B06 224 WH",
+      "size": "19mm Bandwidth",
+      "price": 200.0
+    },
+    {
+      "part_no": "TX M05 B06 226 WH",
+      "size": "19mm Bandwidth",
+      "price": 201.6
+    },
+    {
+      "part_no": "TX M05 B06 234 WH",
+      "size": "19mm Bandwidth",
+      "price": 208.0
+    },
+    {
+      "part_no": "TX M05 B06 238 WH",
+      "size": "19mm Bandwidth",
+      "price": 219.1
+    },
+    {
+      "part_no": "TX M05 B06 240 WH",
+      "size": "19mm Bandwidth",
+      "price": 212.7
+    },
+    {
+      "part_no": "TX M05 B06 244 WH",
+      "size": "19mm Bandwidth",
+      "price": 215.9
+    },
+    {
+      "part_no": "TX M05 B06 246 WH",
+      "size": "19mm Bandwidth",
+      "price": 217.5
+    },
+    {
+      "part_no": "TX M05 B06 254 WH",
+      "size": "19mm Bandwidth",
+      "price": 223.8
+    },
+    {
+      "part_no": "TX M05 B06 256",
+      "size": "19mm Bandwidth",
+      "price": 225.4
+    },
+    {
+      "part_no": "TX M05 B06 264 (TB)",
+      "size": "19mm Bandwidth",
+      "price": 231.8
+    },
+    {
+      "part_no": "TX M05 B06 274 (TB)",
+      "size": "19mm Bandwidth",
+      "price": 239.7
+    },
+    {
+      "part_no": "TX M05 B06 278",
+      "size": "19mm Bandwidth",
+      "price": 242.9
+    },
+    {
+      "part_no": "TX M05 B06 284 WH",
+      "size": "19mm Bandwidth",
+      "price": 247.7
+    },
+    {
+      "part_no": "TX M05 B06 294 WH",
+      "size": "19mm Bandwidth",
+      "price": 255.6
+    },
+    {
+      "part_no": "TX M05 B06 296",
+      "size": "19mm Bandwidth",
+      "price": 257.2
+    },
+    {
+      "part_no": "TX M05 B06 300 WH",
+      "size": "19mm Bandwidth",
+      "price": 260.4
+    },
+    {
+      "part_no": "TX M05 B06 304",
+      "size": "19mm Bandwidth",
+      "price": 263.5
+    },
+    {
+      "part_no": "TX M05 B06 306",
+      "size": "19mm Bandwidth",
+      "price": 273.1
+    },
+    {
+      "part_no": "TX M05 B06 308",
+      "size": "19mm Bandwidth",
+      "price": 266.7
+    },
+    {
+      "part_no": "TX M05 B06 310",
+      "size": "19mm Bandwidth",
+      "price": 268.3
+    },
+    {
+      "part_no": "TX M05 B06 312",
+      "size": "19mm Bandwidth",
+      "price": 269.9
+    },
+    {
+      "part_no": "TX M05 B06 314",
+      "size": "19mm Bandwidth",
+      "price": 271.5
+    },
+    {
+      "part_no": "TX M05 B06 316",
+      "size": "19mm Bandwidth",
+      "price": 273.1
+    },
+    {
+      "part_no": "TX M05 B06 318 WH",
+      "size": "19mm Bandwidth",
+      "price": 274.6
+    },
+    {
+      "part_no": "TX M05 B06 320 WH",
+      "size": "19mm Bandwidth",
+      "price": 276.2
+    },
+    {
+      "part_no": "TX M05 B06 322",
+      "size": "19mm Bandwidth",
+      "price": 277.8
+    },
+    {
+      "part_no": "TX M05 B06 324",
+      "size": "19mm Bandwidth",
+      "price": 279.4
+    },
+    {
+      "part_no": "TX M05 B06 326",
+      "size": "19mm Bandwidth",
+      "price": 281.0
+    },
+    {
+      "part_no": "TX M05 B06 328",
+      "size": "19mm Bandwidth",
+      "price": 282.6
+    },
+    {
+      "part_no": "TX M05 B06 330",
+      "size": "19mm Bandwidth",
+      "price": 284.2
+    },
+    {
+      "part_no": "TX M05 B06 332 WH",
+      "size": "19mm Bandwidth",
+      "price": 285.8
+    },
+    {
+      "part_no": "TX M05 B06 334",
+      "size": "19mm Bandwidth",
+      "price": 287.3
+    },
+    {
+      "part_no": "TX M05 B06 336",
+      "size": "19mm Bandwidth",
+      "price": 288.9
+    },
+    {
+      "part_no": "TX M05 B06 338 WH",
+      "size": "19mm Bandwidth",
+      "price": 290.5
+    },
+    {
+      "part_no": "TX M05 B06 340",
+      "size": "19mm Bandwidth",
+      "price": 292.1
+    },
+    {
+      "part_no": "TX M05 B06 342",
+      "size": "19mm Bandwidth",
+      "price": 293.7
+    },
+    {
+      "part_no": "TX M05 B06 344",
+      "size": "19mm Bandwidth",
+      "price": 295.3
+    },
+    {
+      "part_no": "TX M05 B06 346 WH",
+      "size": "19mm Bandwidth",
+      "price": 296.9
+    }
+  ],
+  "VTB": [
+    {
+      "part_no": "ETV M12 B06 79",
+      "size": "EVTB-79",
+      "price": 120.0
+    },
+    {
+      "part_no": "ETV M12 B06 80.4",
+      "size": "EVTB-80.4",
+      "price": 132.0
+    },
+    {
+      "part_no": "ETV M12 B06 114",
+      "size": "EVTB-114",
+      "price": 216.0
+    },
+    {
+      "part_no": "ETV M12 B06 130",
+      "size": "EVTB-130",
+      "price": 252.0
+    },
+    {
+      "part_no": "TV M03 B06 56.85",
+      "size": "VTB 56.85",
+      "price": 252.0
+    },
+    {
+      "part_no": "TV M03 B06 58",
+      "size": "VTB-58",
+      "price": 252.0
+    },
+    {
+      "part_no": "TV M03 B06 60",
+      "size": "VTB-60",
+      "price": 252.0
+    },
+    {
+      "part_no": "TV M03 B06 64.0",
+      "size": "VTB-64",
+      "price": 252.0
+    },
+    {
+      "part_no": "TV M03 B06 65",
+      "size": "VTB-65",
+      "price": 252.0
+    },
+    {
+      "part_no": "TV M03 B06 68",
+      "size": "VTB-68",
+      "price": 252.0
+    },
+    {
+      "part_no": "TV M03 B06 72.4",
+      "size": "VTB-72.4",
+      "price": 252.0
+    },
+    {
+      "part_no": "TV M03 B06 74.4",
+      "size": "VTB-74.4",
+      "price": 384.0
+    },
+    {
+      "part_no": "TV M03 B06 75.9",
+      "size": "VTB-75.9",
+      "price": 384.0
+    },
+    {
+      "part_no": "TV M03 B06 78.6",
+      "size": "VTB 78.6",
+      "price": 660.0
+    },
+    {
+      "part_no": "TV M03 B06 79",
+      "size": "VTB 79",
+      "price": 198.0
+    },
+    {
+      "part_no": "TV M03 B06 80.9",
+      "size": "VTB-80.9",
+      "price": 384.0
+    },
+    {
+      "part_no": "TV M03 B06 81.4",
+      "size": "VTB-81.4",
+      "price": 384.0
+    },
+    {
+      "part_no": "TV M03 B06 87",
+      "size": "VTB-87",
+      "price": 540.0
+    },
+    {
+      "part_no": "TV M03 B06 92",
+      "size": "VTB-92",
+      "price": 540.0
+    },
+    {
+      "part_no": "TV M03 B06 97.03",
+      "size": "VTB 97.03",
+      "price": 780.0
+    },
+    {
+      "part_no": "TV M03 B06 97.5",
+      "size": "VTB-97.5",
+      "price": 540.0
+    },
+    {
+      "part_no": "TV M03 B06 102",
+      "size": "VTB-102",
+      "price": 540.0
+    },
+    {
+      "part_no": "TV M03 B06 104.7",
+      "size": "VTB-104.7",
+      "price": 540.0
+    },
+    {
+      "part_no": "TV M03 B06 106",
+      "size": "VTB-106",
+      "price": 660.0
+    },
+    {
+      "part_no": "TV M03 B06\u00a0 117",
+      "size": "VTB- 117",
+      "price": 540.0
+    },
+    {
+      "part_no": "TV M03 B06 118",
+      "size": "VTB-118",
+      "price": 540.0
+    },
+    {
+      "part_no": "TV M03 B06 123.2",
+      "size": "VTB 123.2",
+      "price": 780.0
+    },
+    {
+      "part_no": "TV M03 B06 129",
+      "size": "VTB-129",
+      "price": 660.0
+    },
+    {
+      "part_no": "TV M03 B10 92.2",
+      "size": "VTB-92.2",
+      "price": 780.0
+    },
+    {
+      "part_no": "TV M03 B10 95.07",
+      "size": "VTB-95.07",
+      "price": 540.0
+    },
+    {
+      "part_no": "TV M03 B10 97.04",
+      "size": "VTB-97.04",
+      "price": 780.0
+    },
+    {
+      "part_no": "TV M03 B10 103.9",
+      "size": "VTB-103.9",
+      "price": 540.0
+    },
+    {
+      "part_no": "TV M03 B10 105",
+      "size": "VTB-105",
+      "price": 540.0
+    },
+    {
+      "part_no": "TV M03 B10 107.95",
+      "size": "VTB-107.95",
+      "price": 780.0
+    },
+    {
+      "part_no": "TV M03 B10 108",
+      "size": "VTB-108",
+      "price": 660.0
+    },
+    {
+      "part_no": "TV M03 B10 120.66",
+      "size": "VTB-120.66",
+      "price": 780.0
+    },
+    {
+      "part_no": "TV M03 B10 120.7",
+      "size": "VTB-120.7",
+      "price": 540.0
+    },
+    {
+      "part_no": "TV M03 B10 122.1",
+      "size": "VTB-122.1",
+      "price": 540.0
+    },
+    {
+      "part_no": "QTV M03 B10 87",
+      "size": "QVTB-87",
+      "price": 780.0
+    },
+    {
+      "part_no": "QTV M03 B06 91.3",
+      "size": "QVTB 91.3",
+      "price": 780.0
+    },
+    {
+      "part_no": "QTV M03 B10 93.5",
+      "size": "QVTB-93.5",
+      "price": 660.0
+    },
+    {
+      "part_no": "QTV M03 B06 110",
+      "size": "QVTB 110",
+      "price": 780.0
+    },
+    {
+      "part_no": "QTV M03 B10 121",
+      "size": "QVTB-121",
+      "price": 1200.0
+    },
+    {
+      "part_no": "QTV M03 B14 121",
+      "size": "QVTB-121",
+      "price": 1200.0
+    },
+    {
+      "part_no": "QTV M03 B10 132",
+      "size": "QVTB-132",
+      "price": 1200.0
+    },
+    {
+      "part_no": "QTV M03 B10 160",
+      "size": "QVTB-160",
+      "price": 1200.0
+    }
+  ]
+}
