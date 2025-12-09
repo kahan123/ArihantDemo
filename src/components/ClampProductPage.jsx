@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { Search, ShoppingCart, User, ArrowLeft, Heart, Check, ChevronDown } from 'lucide-react';
+import { ArrowLeft, Heart, Check, ChevronDown, ShoppingCart } from 'lucide-react';
 import { useNavigate, useParams } from 'react-router-dom';
-import logoImage from '../assets/LOGO.png';
+import Navbar from './Navbar';
+import { useCart } from '../context/CartContext';
 
 // Images
 import mswdcImg from '../assets/MSWDC.png';
@@ -50,6 +51,7 @@ const ClampProductPage = () => {
     const navigate = useNavigate();
     const { category } = useParams();
     const [selectedProduct, setSelectedProduct] = useState(null);
+    const { addToCart } = useCart();
 
     const config = categoryConfig[category?.toLowerCase()];
     const products = config ? clampsData[config.dataKey] : [];
@@ -73,74 +75,23 @@ const ClampProductPage = () => {
 
     return (
         <div className="landing-page">
-            {/* Navbar */}
-            <nav className="navbar">
-                <div className="logo-section" onClick={() => navigate('/')} style={{ cursor: 'pointer' }}>
-                    <img src={logoImage} alt="Arihant Automobiles" className="logo-img" />
-                    <span className="logo-text">ARIHANT<br /><span className="logo-subtext">AUTOMOBILES</span></span>
-                </div>
+            <Navbar />
 
-                <div className="nav-links">
-                    <a href="#" onClick={() => navigate('/')}>Home</a>
-                    <a href="#" className="active">Shop Parts</a>
-                    <a href="#">Services</a>
-                    <a href="#">About</a>
-                </div>
-
-                <div className="nav-icons">
-                    <Search className="nav-icon" />
-                    <div className="cart-icon-wrapper">
-                        <ShoppingCart className="nav-icon" />
-                        <span className="cart-badge">0</span>
-                    </div>
-                    <User className="nav-icon" />
-                </div>
-            </nav>
-
-            <div className="container" style={{ paddingTop: '100px', paddingBottom: '50px', maxWidth: '1280px', margin: '0 auto', alignItems: 'flex-start' }}>
-                <div className="categories-header" style={{ marginBottom: '2rem', padding: '0 2rem', width: '100%', display: 'flex', justifyContent: 'flex-start' }}>
+            <div className="product-page-container">
+                <div className="categories-header" style={{ marginBottom: '2rem', padding: '0', width: '100%', display: 'flex', justifyContent: 'flex-start' }}>
                     <button className="nav-btn" onClick={() => navigate('/clamps')}>
                         <ArrowLeft className="arrow-icon" />
                     </button>
                 </div>
 
-                <div className="product-detail-wrapper" style={{
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: '3rem',
-                    padding: '0 2rem'
-                }}>
-                    {/* Desktop: Flex Row, Mobile: Flex Col */}
-                    <div className="product-layout" style={{
-                        display: 'flex',
-                        flexWrap: 'wrap',
-                        gap: '4rem',
-                        justifyContent: 'center'
-                    }}>
+                <div className="product-detail-wrapper">
+                    <div className="product-detail-layout">
 
                         {/* Left Side - Image */}
-                        <div className="product-image-section" style={{
-                            flex: '1',
-                            minWidth: '300px',
-                            maxWidth: '600px',
-                            position: 'relative',
-                            background: '#f9fafb',
-                            borderRadius: '2rem',
-                            padding: '3rem',
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.05)'
-                        }}>
+                        <div className="product-image-section">
                             <img
                                 src={config.image}
                                 alt={config.title}
-                                style={{
-                                    width: '100%',
-                                    height: 'auto',
-                                    objectFit: 'contain',
-                                    maxHeight: '500px'
-                                }}
                             />
 
                             {/* Size Overlay */}
@@ -148,7 +99,7 @@ const ClampProductPage = () => {
                                 position: 'absolute',
                                 bottom: '2rem',
                                 right: '2rem',
-                                background: 'rgba(249, 115, 22, 0.9)', // Orange background
+                                background: 'rgba(249, 115, 22, 0.9)',
                                 color: 'white',
                                 padding: '0.5rem 1.5rem',
                                 borderRadius: '1rem',
@@ -162,36 +113,22 @@ const ClampProductPage = () => {
                         </div>
 
                         {/* Right Side - Info */}
-                        <div className="product-info-section" style={{
-                            flex: '1',
-                            minWidth: '300px',
-                            maxWidth: '500px',
-                            display: 'flex',
-                            flexDirection: 'column',
-                            justifyContent: 'center'
-                        }}>
-                            <span style={{ color: '#F97316', fontWeight: '600', letterSpacing: '0.05em', marginBottom: '0.5rem' }}>HEAVY DUTY CLAMPS</span>
-                            <h1 style={{ fontSize: '3rem', fontWeight: 'bold', lineHeight: '1.1', marginBottom: '1rem', color: '#111827' }}>
+                        <div className="product-info-section">
+                            <span className="product-category-label">HEAVY DUTY CLAMPS</span>
+                            <h1 className="product-title">
                                 {config.title}
                             </h1>
 
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '2rem' }}>
-                                <span style={{ fontSize: '2.5rem', fontWeight: 'bold', color: '#111827' }}>
+                            <div className="product-price-wrapper">
+                                <span className="product-price">
                                     ₹{selectedProduct.price}
                                 </span>
-                                <span style={{
-                                    background: '#ecfccb',
-                                    color: '#4d7c0f',
-                                    padding: '0.25rem 0.75rem',
-                                    borderRadius: '999px',
-                                    fontSize: '0.875rem',
-                                    fontWeight: '600'
-                                }}>
+                                <span className="stock-badge">
                                     In Stock
                                 </span>
                             </div>
 
-                            <p style={{ color: '#6b7280', fontSize: '1.1rem', lineHeight: '1.6', marginBottom: '2rem' }}>
+                            <p className="product-description">
                                 {config.description}
                             </p>
 
@@ -201,21 +138,9 @@ const ClampProductPage = () => {
                                 </label>
                                 <div style={{ position: 'relative' }}>
                                     <select
+                                        className="product-select"
                                         value={products.indexOf(selectedProduct)}
                                         onChange={(e) => setSelectedProduct(products[e.target.value])}
-                                        style={{
-                                            width: '100%',
-                                            padding: '1rem',
-                                            paddingRight: '3rem',
-                                            borderRadius: '0.75rem',
-                                            border: '2px solid #e5e7eb',
-                                            fontSize: '1rem',
-                                            appearance: 'none',
-                                            cursor: 'pointer',
-                                            backgroundColor: 'white',
-                                            color: '#111827',
-                                            fontWeight: '500'
-                                        }}
                                     >
                                         {products.map((item, index) => (
                                             <option key={index} value={index}>
@@ -234,64 +159,33 @@ const ClampProductPage = () => {
                                 </div>
                             </div>
 
-                            <div className="product-actions" style={{ display: 'flex', gap: '1rem' }}>
-                                <button style={{
-                                    flex: '1',
-                                    padding: '1rem 2rem',
-                                    borderRadius: '999px',
-                                    background: '#F97316',
-                                    color: 'white',
-                                    border: 'none',
-                                    fontSize: '1.125rem',
-                                    fontWeight: '600',
-                                    cursor: 'pointer',
-                                    boxShadow: '0 10px 15px -3px rgba(249, 115, 22, 0.3)',
-                                    display: 'flex',
-                                    alignItems: 'center',
-                                    justifyContent: 'center',
-                                    gap: '0.75rem',
-                                    transition: 'all 0.2s'
-                                }}
-                                    onMouseOver={(e) => e.currentTarget.style.backgroundColor = '#ea580c'}
-                                    onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#F97316'}
+                            <div className="product-actions">
+                                <button className="add-to-cart-btn"
+                                    onClick={() => addToCart({ ...selectedProduct, category: config.title, image: config.image })}
                                 >
                                     <ShoppingCart size={24} />
                                     Add to Cart
                                 </button>
 
-                                <button style={{
-                                    padding: '1rem',
-                                    borderRadius: '50%',
-                                    border: '2px solid #e5e7eb',
-                                    background: 'white',
-                                    cursor: 'pointer',
-                                    color: '#6b7280',
-                                    display: 'flex',
-                                    alignItems: 'center',
-                                    justifyContent: 'center',
-                                    transition: 'all 0.2s'
-                                }}
-                                    onMouseOver={(e) => { e.currentTarget.style.borderColor = '#ef4444'; e.currentTarget.style.color = '#ef4444' }}
-                                    onMouseOut={(e) => { e.currentTarget.style.borderColor = '#e5e7eb'; e.currentTarget.style.color = '#6b7280' }}
-                                >
+                                <button className="wishlist-btn">
                                     <Heart size={24} />
                                 </button>
                             </div>
 
-                            <div style={{ marginTop: '2rem', paddingTop: '2rem', borderTop: '1px solid #f3f4f6', display: 'flex', gap: '2rem' }}>
-                                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#4b5563' }}>
+                            <div className="feature-list">
+                                <div className="feature-item">
                                     <div style={{ background: '#dcfce7', padding: '0.25rem', borderRadius: '50%' }}>
                                         <Check size={14} color="#16a34a" />
                                     </div>
                                     <span style={{ fontSize: '0.9rem' }}>Genuine Parts</span>
                                 </div>
-                                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#4b5563' }}>
+                                <div className="feature-item">
                                     <div style={{ background: '#dcfce7', padding: '0.25rem', borderRadius: '50%' }}>
                                         <Check size={14} color="#16a34a" />
                                     </div>
                                     <span style={{ fontSize: '0.9rem' }}>Fast Shipping</span>
                                 </div>
-                                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#4b5563' }}>
+                                <div className="feature-item">
                                     <div style={{ background: '#dcfce7', padding: '0.25rem', borderRadius: '50%' }}>
                                         <Check size={14} color="#16a34a" />
                                     </div>

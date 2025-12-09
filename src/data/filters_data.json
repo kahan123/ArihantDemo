@@ -1,0 +1,73 @@
+{
+    "OIL": [
+        {
+            "part_no": "OF-8001",
+            "size": "Type 1 Standard",
+            "price": 85.0
+        },
+        {
+            "part_no": "OF-8002",
+            "size": "Type 2 MPFI",
+            "price": 95.0
+        },
+        {
+            "part_no": "OF-SW-DSL",
+            "size": "Diesel Swift/Ritz",
+            "price": 120.0
+        },
+        {
+            "part_no": "OF-HY-6003",
+            "size": "Hyundai i20 Diesel",
+            "price": 150.0
+        },
+        {
+            "part_no": "OF-GEN-SM",
+            "size": "Spin-on Small",
+            "price": 75.0
+        }
+    ],
+    "AIR": [
+        {
+            "part_no": "AF-MAR-SW",
+            "size": "Swift Petrol",
+            "price": 250.0
+        },
+        {
+            "part_no": "AF-HY-I10",
+            "size": "i10 Kappa",
+            "price": 280.0
+        },
+        {
+            "part_no": "AF-SCORP",
+            "size": "Scorpio/Bolero",
+            "price": 350.0
+        },
+        {
+            "part_no": "AF-UNI-RD",
+            "size": "Universal Round",
+            "price": 180.0
+        }
+    ],
+    "FUEL": [
+        {
+            "part_no": "FF-DSL-UNI",
+            "size": "Universal Diesel Inline",
+            "price": 90.0
+        },
+        {
+            "part_no": "FF-PET-SM",
+            "size": "Small Petrol Filter",
+            "price": 45.0
+        },
+        {
+            "part_no": "FF-IND-EL",
+            "size": "Indigo/Indica Element",
+            "price": 140.0
+        },
+        {
+            "part_no": "FF-KIT-1525",
+            "size": "Fuel Filter Kit",
+            "price": 160.0
+        }
+    ]
+}

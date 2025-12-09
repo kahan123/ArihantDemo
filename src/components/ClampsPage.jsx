@@ -1,6 +1,7 @@
 import React from 'react';
-import { Search, ShoppingCart, User, ArrowLeft } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import Navbar from './Navbar';
 import logoImage from '../assets/LOGO.png';
 import mswdcImg from '../assets/MSWDC.png';
 import sltbImg from '../assets/SLTB.webp';
@@ -20,36 +21,15 @@ const ClampsPage = () => {
     ];
 
     return (
-        <div className="landing-page"> 
-            <nav className="navbar">
-                <div className="logo-section" onClick={() => navigate('/')} style={{ cursor: 'pointer' }}>
-                    <img src={logoImage} alt="Arihant Automobiles" className="logo-img" />
-                    <span className="logo-text">ARIHANT<br /><span className="logo-subtext">AUTOMOBILES</span></span>
-                </div>
-
-                <div className="nav-links">
-                    <a href="#" onClick={() => navigate('/')}>Home</a>
-                    <a href="#" className="active">Shop Parts</a>
-                    <a href="#">Services</a>
-                    <a href="#">About</a>
-                </div>
-
-                <div className="nav-icons">
-                    <Search className="nav-icon" />
-                    <div className="cart-icon-wrapper">
-                        <ShoppingCart className="nav-icon" />
-                        <span className="cart-badge">0</span>
-                    </div>
-                    <User className="nav-icon" />
-                </div>
-            </nav>
+        <div className="landing-page">
+            <Navbar />
 
             <div className="container" style={{ paddingTop: '100px', paddingBottom: '50px' }}>
-                <div className="categories-header">
-                    <button className="nav-btn" onClick={() => navigate('/')} style={{ marginRight: '20px' }}>
+                <div className="categories-header" style={{ width: '100%', maxWidth: '1280px', padding: '0 2rem', position: 'relative', justifyContent: 'center', display: 'flex', alignItems: 'center' }}>
+                    <button className="nav-btn" onClick={() => navigate('/')} style={{ position: 'absolute', left: '2rem' }}>
                         <ArrowLeft className="arrow-icon" />
                     </button>
-                    <h2>Clamps Categories</h2>
+                    <h2 style={{ margin: 0 }}>Clamps Categories</h2>
                 </div>
 
                 <div className="categories-grid">

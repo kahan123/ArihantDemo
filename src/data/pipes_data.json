@@ -1,0 +1,58 @@
+{
+    "RADIATOR": [
+        {
+            "part_no": "RH-EPDM-1",
+            "size": "1 inch ID (Generic)",
+            "price": 120.0
+        },
+        {
+            "part_no": "RH-EPDM-1.5",
+            "size": "1.5 inch ID (Generic)",
+            "price": 150.0
+        },
+        {
+            "part_no": "RH-SIL-KIT",
+            "size": "Silicone Kit Blue",
+            "price": 850.0
+        },
+        {
+            "part_no": "RH-CURVED-SM",
+            "size": "Small Curved Bypass",
+            "price": 85.0
+        }
+    ],
+    "EXHAUST": [
+        {
+            "part_no": "EP-SS-FLEX-2",
+            "size": "2 inch Flex Pipe SS",
+            "price": 950.0
+        },
+        {
+            "part_no": "EP-AL-3",
+            "size": "3 inch Aluminized Steel",
+            "price": 450.0
+        },
+        {
+            "part_no": "EP-BIKE-STD",
+            "size": "Bike Header Pipe",
+            "price": 1200.0
+        }
+    ],
+    "HOSE": [
+        {
+            "part_no": "HO-VAC-4MM",
+            "size": "4mm Vacuum Hose (per m)",
+            "price": 60.0
+        },
+        {
+            "part_no": "HO-FUEL-8MM",
+            "size": "8mm Fuel Line (per m)",
+            "price": 110.0
+        },
+        {
+            "part_no": "HO-PU-AIR",
+            "size": "PU Air Hose 10mm",
+            "price": 80.0
+        }
+    ]
+}

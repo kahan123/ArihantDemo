@@ -1,0 +1,85 @@
+{
+    "HEX": [
+        {
+            "part_no": "HB-M6-20",
+            "size": "M6 x 20mm",
+            "price": 5.0
+        },
+        {
+            "part_no": "HB-M6-30",
+            "size": "M6 x 30mm",
+            "price": 6.5
+        },
+        {
+            "part_no": "HB-M8-25",
+            "size": "M8 x 25mm",
+            "price": 8.0
+        },
+        {
+            "part_no": "HB-M8-40",
+            "size": "M8 x 40mm",
+            "price": 10.0
+        },
+        {
+            "part_no": "HB-M10-50",
+            "size": "M10 x 50mm",
+            "price": 15.0
+        },
+        {
+            "part_no": "HB-M12-60",
+            "size": "M12 x 60mm",
+            "price": 25.0
+        }
+    ],
+    "ALLEN": [
+        {
+            "part_no": "AB-M5-15",
+            "size": "M5 x 15mm",
+            "price": 7.0
+        },
+        {
+            "part_no": "AB-M6-20",
+            "size": "M6 x 20mm",
+            "price": 9.0
+        },
+        {
+            "part_no": "AB-M8-30",
+            "size": "M8 x 30mm",
+            "price": 12.0
+        },
+        {
+            "part_no": "AB-M10-40",
+            "size": "M10 x 40mm",
+            "price": 18.0
+        }
+    ],
+    "FLANGE": [
+        {
+            "part_no": "FB-M6-25",
+            "size": "M6 x 25mm",
+            "price": 8.0
+        },
+        {
+            "part_no": "FB-M8-35",
+            "size": "M8 x 35mm",
+            "price": 11.0
+        },
+        {
+            "part_no": "FB-M10-45",
+            "size": "M10 x 45mm",
+            "price": 16.0
+        }
+    ],
+    "UBOLT": [
+        {
+            "part_no": "UB-50-80",
+            "size": "50mm ID x 80mm",
+            "price": 45.0
+        },
+        {
+            "part_no": "UB-60-100",
+            "size": "60mm ID x 100mm",
+            "price": 55.0
+        }
+    ]
+}

@@ -1,0 +1,53 @@
+{
+    "EMBLEM": [
+        {
+            "part_no": "EM-MAR-CH",
+            "size": "Maruti Chrome Front",
+            "price": 150.0
+        },
+        {
+            "part_no": "EM-HYU-RR",
+            "size": "Hyundai Rear H",
+            "price": 180.0
+        },
+        {
+            "part_no": "EM-VW-GT",
+            "size": "VW GT Sport Badge",
+            "price": 350.0
+        },
+        {
+            "part_no": "EM-TOY-G",
+            "size": "Toyota Gold Emblem",
+            "price": 450.0
+        }
+    ],
+    "DECAL": [
+        {
+            "part_no": "DC-SPORT-RD",
+            "size": "Sport Racing Stripe Red",
+            "price": 120.0
+        },
+        {
+            "part_no": "DC-TRD-OFF",
+            "size": "Offroad 4x4 Sticker",
+            "price": 99.0
+        },
+        {
+            "part_no": "DC-WOLF",
+            "size": "Wolf Edition",
+            "price": 110.0
+        }
+    ],
+    "CUSTOM": [
+        {
+            "part_no": "CU-NAME-SS",
+            "size": "Custom Name Stainless Steel",
+            "price": 1200.0
+        },
+        {
+            "part_no": "CU-LET-ABS",
+            "size": "Individual ABS Letters (Set)",
+            "price": 400.0
+        }
+    ]
+}
