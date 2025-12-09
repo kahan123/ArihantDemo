@@ -18,11 +18,12 @@ const FiltersPage = () => {
             <Navbar />
 
             <div className="container" style={{ paddingTop: '100px', paddingBottom: '50px' }}>
-                <div className="categories-header" style={{ width: '100%', maxWidth: '1280px', padding: '0 2rem', position: 'relative', justifyContent: 'center', display: 'flex', alignItems: 'center' }}>
-                    <button className="nav-btn" onClick={() => navigate('/shop')} style={{ position: 'absolute', left: '2rem' }}>
+                <div className="category-page-header">
+                    <button className="nav-btn" onClick={() => navigate('/shop')}>
                         <ArrowLeft className="arrow-icon" />
                     </button>
-                    <h2 style={{ margin: 0 }}>Filter Categories</h2>
+                    <h2>Filter Categories</h2>
+                    <div style={{ width: '48px' }}></div>
                 </div>
 
                 <div className="categories-grid">
@@ -41,7 +42,7 @@ const FiltersPage = () => {
                             <h3>{sub.title}</h3>
                             <p style={{ textAlign: 'center', color: '#666', fontSize: '0.9rem', marginBottom: '1rem' }}>{sub.description}</p>
                             <button className="card-btn">
-                                View Products
+                                View Sizes
                             </button>
                         </div>
                     ))}

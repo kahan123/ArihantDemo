@@ -239,6 +239,36 @@ body {
   min-height: 100vh;
 }
 
+/* Category Pages Header */
+.category-page-header {
+  width: 100%;
+  max-width: 1280px;
+  padding: 0 2rem;
+  display: grid;
+  grid-template-columns: 48px 1fr 48px;
+  align-items: center;
+  justify-items: center;
+  margin-bottom: 2rem;
+}
+
+.category-page-header h2 {
+  grid-column: 2;
+  margin: 0;
+  text-align: center;
+  font-size: 1.5rem;
+}
+
+.category-page-header .nav-btn {
+  grid-column: 1;
+  justify-self: start;
+}
+
+@media (min-width: 768px) {
+  .category-page-header h2 {
+    font-size: 2rem;
+  }
+}
+
 .landing-page {
   min-height: 100vh;
   width: 100%;
@@ -558,11 +588,14 @@ body {
 }
 
 .category-card {
-  background-color: rgb(243, 243, 243);
+  background-color: white;
+  /* Changed from slightly gray to white for pop */
   border-radius: 1rem;
   padding: 2rem;
-  box-shadow: var(--shadow-sm);
-  border: 1px solid var(--bg-gray-light);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  /* Increased shadow depth */
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  /* Subtle border */
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -753,6 +786,7 @@ body {
   position: relative;
   display: flex;
   flex-direction: column;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
 }
 
 /* Product Detail Page Styles */
