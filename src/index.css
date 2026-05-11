@@ -173,7 +173,6 @@
   animation: spin 0.5s linear infinite;
   filter: brightness(0.8);
 }
-
 .loading-text {
   position: absolute;
   bottom: 10vh;
