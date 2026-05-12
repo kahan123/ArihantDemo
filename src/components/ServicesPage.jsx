@@ -87,7 +87,7 @@ const ServicesPage = () => {
     ];
 
     return (
-        <div className="landing-page" ref={mainRef} style={{ background: '#f8fafc' }}>
+        <div className="landing-page" ref={mainRef} style={{ background: 'var(--bg-body)', color: 'var(--text-primary)' }}>
             <Navbar />
 
             <div className="container" style={{ paddingTop: '100px', paddingBottom: '80px', maxWidth: '1280px', margin: '0 auto' }}>
@@ -97,14 +97,14 @@ const ServicesPage = () => {
                         fontSize: '3.5rem',
                         fontWeight: '800',
                         marginBottom: '1rem',
-                        background: 'linear-gradient(135deg, #111827 0%, #4b5563 100%)',
+                        background: 'linear-gradient(135deg, var(--text-primary) 0%, var(--text-secondary) 100%)',
                         WebkitBackgroundClip: 'text',
                         WebkitTextFillColor: 'transparent',
                         letterSpacing: '-0.025em'
                     }}>
                         Our Premium Services
                     </h1>
-                    <p style={{ fontSize: '1.25rem', color: '#6b7280', maxWidth: '700px', margin: '0 auto', lineHeight: '1.6' }}>
+                    <p style={{ fontSize: '1.25rem', color: 'var(--text-secondary)', maxWidth: '700px', margin: '0 auto', lineHeight: '1.6' }}>
                         Beyond parts, we provide comprehensive solutions to empower your automotive business.
                     </p>
                 </div>
@@ -118,7 +118,7 @@ const ServicesPage = () => {
                     {services.map((service, index) => (
                         <div key={index} style={{ opacity: 0 }} className="service-card">
                             <div style={{
-                                background: '#fff7ed',
+                                background: 'var(--primary-light)',
                                 padding: '1rem',
                                 borderRadius: '1rem',
                                 display: 'inline-flex',

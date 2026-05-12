@@ -1952,11 +1952,39 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading); line-height: 1.2; fon
   .desktop-only {
     display: none !important;
   }
+  .nav-links {
+    display: none !important;
+  }
   .mobile-menu-toggle {
     display: flex;
   }
   .mobile-menu {
     display: block;
+  }
+  .breadcrumb-list {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    white-space: nowrap !important;
+    padding-bottom: 0.25rem;
+    -webkit-overflow-scrolling: touch;
+  }
+  .form-dropdown-group {
+    grid-template-columns: 1fr !important;
+    gap: 1rem !important;
+  }
+  .comp-actions {
+    flex-direction: column !important;
+    gap: 0.75rem !important;
+  }
+  .comp-actions button {
+    width: 100% !important;
+  }
+  .shop-grid.list-view .shop-card {
+    flex-direction: column !important;
+  }
+  .shop-grid.list-view .shop-card-img-wrap {
+    width: 100% !important;
+    aspect-ratio: 16/10 !important;
   }
   .page-container {
     padding: calc(var(--nav-height) + 1.5rem) 1.5rem 3rem;
@@ -2026,6 +2054,49 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading); line-height: 1.2; fon
   }
   .story-image-wrap {
     min-height: 250px;
+  }
+  .testimonial-carousel {
+    display: grid !important;
+    grid-template-areas: 
+      "card card"
+      "prev next" !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 1.25rem !important;
+    padding: 0 !important;
+    width: 100% !important;
+  }
+  .testimonial-card {
+    grid-area: card !important;
+    width: 100% !important;
+    padding: 2rem 1.25rem !important;
+  }
+  .carousel-prev {
+    grid-area: prev !important;
+    justify-self: end !important;
+    margin-right: 0.5rem;
+  }
+  .carousel-next {
+    grid-area: next !important;
+    justify-self: start !important;
+    margin-left: 0.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .section-title {
+    font-size: 1.75rem !important;
+  }
+  .hero-heading {
+    font-size: 2rem !important;
+  }
+  .stats-bar {
+    padding: 1.5rem !important;
+  }
+  .categories-grid {
+    grid-template-columns: 1fr !important;
   }
 }
 
@@ -3192,16 +3263,62 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading); line-height: 1.2; fon
 }
 
 @media (max-width: 900px) {
+  .cockpit-auth-wrapper {
+    height: 100vh !important;
+    max-height: 100vh !important;
+    overflow: hidden !important;
+    padding: 1rem !important;
+  }
   .cockpit-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr !important;
+    height: calc(100vh - 2rem) !important;
+    max-height: calc(100vh - 2rem) !important;
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
   }
   .cockpit-instrument-panel {
-    border-right: none;
-    border-bottom: 1px solid #1e293b;
-    padding: 2.5rem 1.5rem;
+    border-right: none !important;
+    border-bottom: 1px solid var(--border-light) !important;
+    padding: 1rem !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0.5rem !important;
+    flex: 0 0 auto !important;
+    /* Transparent to solid theme background gradient */
+    background: linear-gradient(180deg, transparent 0%, var(--bg-white) 100%) !important;
+  }
+  .gauges-container {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 1.5rem !important;
+    margin: -1.5rem 0 !important;
+    transform: scale(0.68) !important;
+    transform-origin: center center !important;
+    height: 130px !important;
+  }
+  .dashboard-status-lights {
+    display: none !important; /* Reclaim critical vertical space for 100vh layout */
   }
   .cockpit-console-panel {
-    padding: 2.5rem 1.5rem;
+    flex: 1 1 auto !important;
+    padding: 1.5rem 1.25rem !important;
+    overflow-y: auto !important; /* Allow form fields to scroll internally if necessary on small screens */
+  }
+  
+  @media (max-width: 480px) {
+    .gauges-container {
+      transform: scale(0.55) !important;
+      margin: -2.75rem 0 !important;
+      height: 100px !important;
+    }
+    .panel-hud {
+      transform: scale(0.85) !important;
+      margin-bottom: -0.5rem !important;
+    }
   }
 }
 
@@ -3510,3 +3627,216 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading); line-height: 1.2; fon
   margin-top: 0.5rem;
   animation: pulseIndicator 1.5s infinite ease-in-out;
 }
+
+/* ===== HIGH-OCTANE 404 ROADMAP FAULT ===== */
+.not-found-page {
+  min-height: 100vh;
+  background: radial-gradient(circle at center, #0f172a 0%, #030712 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+  color: #f8fafc;
+}
+
+/* Carbon Fiber Pattern Overlay */
+.not-found-page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.05;
+  background-image: radial-gradient(#ffffff 1px, transparent 1.5px), radial-gradient(#ffffff 1px, transparent 1.5px);
+  background-size: 8px 8px;
+  background-position: 0 0, 4px 4px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Drift Tyre Tracks Overlay */
+.tyre-tracks {
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(45deg, rgba(0,0,0,0.25) 0px, rgba(0,0,0,0.25) 15px, transparent 15px, transparent 30px);
+  mask-image: radial-gradient(circle at center, transparent 20%, black 90%);
+  pointer-events: none;
+  opacity: 0.6;
+  z-index: 2;
+}
+
+.not-found-content {
+  position: relative;
+  z-index: 5;
+  text-align: center;
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+/* Speedometer Dial Container */
+.not-found-dial-wrapper {
+  position: relative;
+  width: 260px;
+  height: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.5rem;
+}
+
+.dial-glow-ring {
+  position: absolute;
+  inset: -15px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(249, 115, 22, 0.2) 0%, transparent 70%);
+  animation: pulseGlow 1.8s infinite alternate ease-in-out;
+}
+
+@keyframes pulseGlow {
+  from { opacity: 0.4; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1.05); }
+}
+
+.speedometer-gauge {
+  background: #111827 !important;
+  border: 8px solid #030712 !important;
+  box-shadow: inset 0 0 15px rgba(0,0,0,0.9), 0 0 25px rgba(249,115,22,0.15) !important;
+}
+
+.fault-indicator {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  padding: 0.5rem 1.25rem;
+  border-radius: 999px;
+  color: #f87171;
+  font-family: monospace;
+  font-size: 0.85rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  box-shadow: 0 0 15px rgba(239, 68, 68, 0.08);
+  animation: textBlink 1.2s infinite ease-in-out;
+}
+
+@keyframes textBlink {
+  0%, 100% { opacity: 0.8; }
+  50% { opacity: 1; filter: brightness(1.2); }
+}
+
+.not-found-code-badge {
+  font-family: var(--font-heading);
+  font-size: 3.5rem;
+  font-weight: 900;
+  color: #ffffff;
+  margin: 0;
+  letter-spacing: -0.03em;
+  text-shadow: 0 4px 10px rgba(0,0,0,0.5);
+  text-transform: uppercase;
+}
+
+.not-found-text {
+  font-size: 1.15rem;
+  color: #94a3b8;
+  max-width: 500px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+/* Actions */
+.not-found-actions {
+  display: flex;
+  gap: 1.25rem;
+  margin-top: 1rem;
+}
+
+.btn-ignite {
+  background: var(--primary) !important;
+  color: white !important;
+  border: none !important;
+  padding: 1rem 2.25rem !important;
+  border-radius: 999px !important;
+  font-weight: 800 !important;
+  font-size: 1.05rem !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.75rem !important;
+  cursor: pointer !important;
+  box-shadow: 0 4px 15px rgba(249, 115, 22, 0.35) !important;
+  transition: all var(--transition) !important;
+}
+
+.btn-ignite:hover {
+  transform: translateY(-3px) !important;
+  box-shadow: 0 6px 22px rgba(249, 115, 22, 0.6) !important;
+  background: #ea580c !important;
+}
+
+.btn-garage {
+  background: rgba(30, 41, 59, 0.7) !important;
+  border: 1px solid var(--border-light) !important;
+  color: #e2e8f0 !important;
+  padding: 1rem 2.25rem !important;
+  border-radius: 999px !important;
+  font-weight: 800 !important;
+  font-size: 1.05rem !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.75rem !important;
+  cursor: pointer !important;
+  transition: all var(--transition) !important;
+  backdrop-filter: blur(4px);
+}
+
+.btn-garage:hover {
+  border-color: #f8fafc !important;
+  color: white !important;
+  background: rgba(30, 41, 59, 0.9) !important;
+  transform: translateY(-3px) !important;
+}
+
+@media (max-width: 600px) {
+  .not-found-page {
+    padding: 1.5rem;
+  }
+  .not-found-dial-wrapper {
+    width: 200px;
+    height: 200px;
+  }
+  .speedometer-gauge {
+    width: 190px !important;
+    height: 190px !important;
+  }
+  .gauge-svg {
+    width: 170px !important;
+    height: 170px !important;
+  }
+  .gauge-needle {
+    height: 60px !important;
+    top: 25px !important;
+  }
+  .gauge-value {
+    font-size: 2rem !important;
+  }
+  .not-found-code-badge {
+    font-size: 2.5rem;
+  }
+  .not-found-text {
+    font-size: 1rem;
+  }
+  .not-found-actions {
+    flex-direction: column;
+    width: 100%;
+    gap: 0.75rem;
+  }
+  .btn-ignite, .btn-garage {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+}
+
