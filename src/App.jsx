@@ -1,163 +1,108 @@
-import { useState, useEffect } from 'react'
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import Loading from './components/Loading'
-import LandingPage from './components/LandingPage'
-import ClampsPage from './components/ClampsPage'
-import ShopPage from './components/ShopPage'
-import ClampProductPage from './components/ClampProductPage'
-import BoltsPage from './components/BoltsPage'
-import BoltsProductPage from './components/BoltsProductPage'
-import FiltersPage from './components/FiltersPage'
-import FiltersProductPage from './components/FiltersProductPage'
-import PipesPage from './components/PipesPage'
-import PipesProductPage from './components/PipesProductPage'
-import LogosPage from './components/LogosPage'
-import LogosProductPage from './components/LogosProductPage'
-import ServicesPage from './components/ServicesPage'
-import AboutPage from './components/AboutPage'
-import CartPage from './components/CartPage'
-import LoginSignupPage from './components/LoginSignupPage'
-import { CartProvider } from './context/CartContext'
-import { ToastProvider } from './context/ToastContext'
-
-// Import all local image assets for dynamic preloading
-import baseCar from './assets/BASE.png'
-import backPart from './assets/back.png'
-import filter1 from './assets/filter1.png'
-import filter2 from './assets/filter2.png'
-import filter3 from './assets/filter3.png'
-import gear1 from './assets/gear1.png'
-import gear2 from './assets/gear2.png'
-import gear3 from './assets/gear3.png'
-import somePart1 from './assets/somePart1.png'
-import somePart2 from './assets/somePart2.png'
-import wires from './assets/wires.png'
-import wires1 from './assets/wires1.png'
-import clampsImg from './assets/category_clamps.png'
-import boltsImg from './assets/category_bolts.png'
-import filtersImg from './assets/category_filters.png'
-import pipesImg from './assets/category_pipes.png'
-import logosImg from './assets/category_logos.png'
-import logoImage from './assets/LOGO.png'
-import mswdcImg from './assets/MSWDC.png'
-import sltbImg from './assets/SLTB.webp'
-import sswdcImg from './assets/SSWDC.png'
-import tboltImg from './assets/TBOLT.png'
-import vbandImg from './assets/VBAND.png'
-import landingHeroImg from './assets/landing_hero.png'
-import partsImg from './assets/parts.png'
-
-const IMAGES_TO_PRELOAD = [
-  baseCar,
-  backPart,
-  filter1,
-  filter2,
-  filter3,
-  gear1,
-  gear2,
-  gear3,
-  somePart1,
-  somePart2,
-  wires,
-  wires1,
-  clampsImg,
-  boltsImg,
-  filtersImg,
-  pipesImg,
-  logosImg,
-  logoImage,
-  mswdcImg,
-  sltbImg,
-  sswdcImg,
-  tboltImg,
-  vbandImg,
-  landingHeroImg,
-  partsImg,
-  'https://upload.wikimedia.org/wikipedia/commons/8/89/Portrait_Placeholder.png',
-  'https://i.imgur.com/n947rWL.png',
-  'https://i.imgur.com/uZh01my.png'
-]
-
+import React, { useState, useEffect } from 'react';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import LandingPage from './components/LandingPage';
+import ShopPage from './components/ShopPage';
+import CategoryPage from './components/CategoryPage';
+import ProductPage from './components/ProductPage';
+import CartPage from './components/CartPage';
+import CheckoutPage from './components/CheckoutPage';
+import WishlistPage from './components/WishlistPage';
+import AboutPage from './components/AboutPage';
+import ServicesPage from './components/ServicesPage';
+import LoginSignupPage from './components/LoginSignupPage';
+import AdminDashboard from './components/AdminDashboard';
+import NotFoundPage from './components/NotFoundPage';
+import ScrollToTop from './components/ScrollToTop';
+import { ToastProvider } from './context/ToastContext';
+import { CartProvider } from './context/CartContext';
+import { WishlistProvider } from './context/WishlistContext';
 function App() {
-  const [isLoading, setIsLoading] = useState(true)
-  const [showContent, setShowContent] = useState(false)
+    const [isLoading, setIsLoading] = useState(true);
+    const [fadeAway, setFadeAway] = useState(false);
+    const [isAppMounted, setIsAppMounted] = useState(false);
 
-  useEffect(() => {
-    let loadedCount = 0;
-    const startTime = Date.now();
-    const totalImages = IMAGES_TO_PRELOAD.length;
+    useEffect(() => {
+        const timer = setTimeout(() => {
+            setFadeAway(true);
+            setIsAppMounted(true); // Mount pages right as the screen begins fading out so their GSAP entrance animations trigger exactly in sync with the fade!
+            const fadeTimer = setTimeout(() => {
+                setIsLoading(false);
+            }, 800);
+            return () => clearTimeout(fadeTimer);
+        }, 1800);
 
-    const completeLoading = () => {
-      setIsLoading(false)
-      setTimeout(() => {
-        setShowContent(true)
-      }, 600) // Wait for the car's drive-out animation (0.5s + small buffer)
-    };
+        return () => clearTimeout(timer);
+    }, []);
 
-    if (totalImages === 0) {
-      setTimeout(completeLoading, 2000)
-      return;
-    }
-
-    const onLoad = () => {
-      loadedCount++;
-      if (loadedCount === totalImages) {
-        const elapsedTime = Date.now() - startTime;
-        const remainingTime = Math.max(0, 2000 - elapsedTime);
-        setTimeout(completeLoading, remainingTime)
-      }
-    };
-
-    const onError = () => {
-      onLoad() // Count failed/errored images as loaded to prevent hanging
-    };
-
-    IMAGES_TO_PRELOAD.forEach((src) => {
-      const img = new Image();
-      img.src = src;
-      img.onload = onLoad;
-      img.onerror = onError;
-    });
-  }, []);
-
-  if (showContent) {
     return (
-      <ToastProvider>
-        <CartProvider>
-          <Router>
-            <Routes>
-              <Route path="/" element={<LandingPage />} />
-              <Route path="/shop" element={<ShopPage />} />
-              <Route path="/services" element={<ServicesPage />} />
-              <Route path="/about" element={<AboutPage />} />
-              <Route path="/cart" element={<CartPage />} />
+        <>
+            {isLoading && (
+                <div className={`car-loading-overlay ${fadeAway ? 'fade-out' : ''}`}>
+                    <div className="alloy-wheel-spinner-container">
+                        {/* Brake Caliper Fixed behind wheel */}
+                        <svg className="caliper-fixed" viewBox="0 0 100 100">
+                            <path d="M 16 35 A 38 38 0 0 1 35 16" fill="none" stroke="#DC2626" strokeWidth="8" strokeLinecap="round" />
+                        </svg>
 
-              <Route path="/clamps" element={<ClampsPage />} />
-              <Route path="/clamps/:category" element={<ClampProductPage />} />
+                        {/* Spinning Alloy Wheel Rim & Spokes */}
+                        <svg className="wheel-rim-spin" viewBox="0 0 100 100">
+                            {/* Outer Tire */}
+                            <circle cx="50" cy="50" r="46" stroke="#1e293b" strokeWidth="6" fill="none" />
+                            {/* Rim Lip */}
+                            <circle cx="50" cy="50" r="41" stroke="var(--primary)" strokeWidth="3" fill="none" />
+                            {/* Hubcap cap */}
+                            <circle cx="50" cy="50" r="9" fill="#334155" stroke="#64748b" strokeWidth="1.5" />
+                            {/* Detailed Alloy Spokes */}
+                            <line x1="50" y1="9" x2="50" y2="91" stroke="#94a3b8" strokeWidth="4" />
+                            <line x1="9" y1="50" x2="91" y2="50" stroke="#94a3b8" strokeWidth="4" />
+                            <line x1="21" y1="21" x2="79" y2="79" stroke="#94a3b8" strokeWidth="4" />
+                            <line x1="21" y1="79" x2="79" y2="21" stroke="#94a3b8" strokeWidth="4" />
+                            {/* Highlighted trim circle */}
+                            <circle cx="50" cy="50" r="24" stroke="var(--primary)" strokeWidth="1.5" fill="none" opacity="0.6" />
+                        </svg>
+                    </div>
 
-              <Route path="/bolts" element={<BoltsPage />} />
-              <Route path="/bolts/:category" element={<BoltsProductPage />} />
+                    <h1 className="loading-title">
+                        Arihant <span style={{ color: 'var(--primary)' }}>AutoMobiles</span>
+                    </h1>
+                    <p className="loading-subtitle">
+                        Mounting Drivetrain Systems...
+                    </p>
+                </div>
+            )}
 
-              <Route path="/filters" element={<FiltersPage />} />
-              <Route path="/filters/:category" element={<FiltersProductPage />} />
+            {isAppMounted && (
+                <BrowserRouter>
+                    <ToastProvider>
+                        <CartProvider>
+                            <WishlistProvider>
+                                <ScrollToTop />
+                                <Routes>
+                                    <Route path="/" element={<LandingPage />} />
+                                    <Route path="/shop" element={<ShopPage />} />
+                                    <Route path="/cart" element={<CartPage />} />
+                                    <Route path="/checkout" element={<CheckoutPage />} />
+                                    <Route path="/wishlist" element={<WishlistPage />} />
+                                    <Route path="/about" element={<AboutPage />} />
+                                    <Route path="/services" element={<ServicesPage />} />
+                                    <Route path="/login" element={<LoginSignupPage />} />
+                                    <Route path="/admin" element={<AdminDashboard />} />
 
-              <Route path="/pipes" element={<PipesPage />} />
-              <Route path="/pipes/:category" element={<PipesProductPage />} />
+                                    {/* Dynamic category & product routes — replaces 10 hardcoded routes */}
+                                    <Route path="/:parent" element={<CategoryPage />} />
+                                    <Route path="/:parent/:category" element={<ProductPage />} />
 
-              <Route path="/logos" element={<LogosPage />} />
-              <Route path="/logos/:category" element={<LogosProductPage />} />
-
-              <Route path="/login" element={<LoginSignupPage />} />
-            </Routes>
-          </Router>
-        </CartProvider>
-      </ToastProvider>
-    )
-  }
-
-  return (
-    <Loading isLoading={isLoading} />
-  )
+                                    {/* 404 */}
+                                    <Route path="/404" element={<NotFoundPage />} />
+                                    <Route path="*" element={<NotFoundPage />} />
+                                </Routes>
+                            </WishlistProvider>
+                        </CartProvider>
+                    </ToastProvider>
+                </BrowserRouter>
+            )}
+        </>
+    );
 }
 
-export default App
+export default App;
