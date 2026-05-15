@@ -24,7 +24,7 @@ const LoginSignupPage = () => {
     // Animate RPM Gauge based on mode and typing activity
     useEffect(() => {
         let targetRpm = isSignUp ? 6800 : 1200; // Launch mode (Signup) vs Cruise mode (Login)
-        
+
         // Add boost/rev based on inputs being filled
         if (email.length > 0) targetRpm += 500;
         if (password.length > 0) targetRpm += 500;
@@ -56,9 +56,9 @@ const LoginSignupPage = () => {
 
         // Needles bounces wildly during cranking
         tl.to(obj, { value: 300, duration: 0.15, onUpdate: () => setRpmValue(Math.round(obj.value)) })
-          .to(obj, { value: 2500, duration: 0.1, onUpdate: () => setRpmValue(Math.round(obj.value)) })
-          .to(obj, { value: 500, duration: 0.15, onUpdate: () => setRpmValue(Math.round(obj.value)) })
-          .to(obj, { value: 8500, duration: 0.3, ease: "power4.in", onUpdate: () => setRpmValue(Math.round(obj.value)) });
+            .to(obj, { value: 2500, duration: 0.1, onUpdate: () => setRpmValue(Math.round(obj.value)) })
+            .to(obj, { value: 500, duration: 0.15, onUpdate: () => setRpmValue(Math.round(obj.value)) })
+            .to(obj, { value: 8500, duration: 0.3, ease: "power4.in", onUpdate: () => setRpmValue(Math.round(obj.value)) });
     };
 
     // Calculate rotation angles for needles
@@ -71,11 +71,11 @@ const LoginSignupPage = () => {
     return (
         <div className="cockpit-auth-wrapper">
             <div className="cockpit-grid">
-                
+
                 {/* LEFT SIDE: COCKPIT INSTRUMENT PANEL */}
                 <div className="cockpit-instrument-panel">
                     <div className="cockpit-carbon-texture" />
-                    
+
                     <div className="panel-hud">
                         <span className="hud-label">ARIHANT PERFORMANCE DRIVER CLUSTER</span>
                         <div className="hud-line" />
@@ -90,7 +90,7 @@ const LoginSignupPage = () => {
                                     <circle cx="90" cy="90" r="80" stroke="#1e293b" strokeWidth="6" fill="none" strokeDasharray="376 125" strokeDashoffset="120" />
                                     {/* Redline Arc */}
                                     <path d="M 146.5 146.5 A 80 80 0 0 0 170 90" stroke="var(--primary)" strokeWidth="6" fill="none" />
-                                    
+
                                     {/* Ticks & Numbers */}
                                     {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((num) => {
                                         const angle = -120 + num * 30;
@@ -111,7 +111,7 @@ const LoginSignupPage = () => {
                                 </div>
 
                                 {/* Tachometer Needle */}
-                                <div 
+                                <div
                                     className={`gauge-needle rpm-needle ${isSignUp ? 'redline-vibrate' : ''}`}
                                     style={{ transform: `rotate(${rpmAngle}deg)` }}
                                 />
@@ -136,13 +136,13 @@ const LoginSignupPage = () => {
                                         );
                                     })}
                                 </svg>
-                                
+
                                 <div className="gauge-info small">
                                     <span className="gauge-value small">{boostPsi}</span>
                                     <span className="gauge-unit small">BOOST PSI</span>
                                 </div>
 
-                                <div 
+                                <div
                                     className="gauge-needle boost-needle"
                                     style={{ transform: `rotate(${boostAngle}deg)` }}
                                 />
@@ -171,12 +171,12 @@ const LoginSignupPage = () => {
                 {/* RIGHT SIDE: DASHBOARD CENTER CONSOLE (FORM PANEL) */}
                 <div className="cockpit-console-panel">
                     <div className="console-brushed-metal" />
-                    
+
                     {/* GEAR SHIFTER MODE SELECTOR */}
                     <div className="gear-shifter-container">
                         <span className="shifter-label">IGNITION SELECTOR</span>
                         <div className="shifter-gate">
-                            <button 
+                            <button
                                 type="button"
                                 className={`shifter-mode ${!isSignUp ? 'engaged' : ''}`}
                                 onClick={() => setIsSignUp(false)}
@@ -184,12 +184,12 @@ const LoginSignupPage = () => {
                                 <span className="shifter-letter">D</span>
                                 <span className="shifter-text">DRIVE (Login)</span>
                             </button>
-                            
+
                             <div className="shifter-channel">
                                 <div className={`shifter-knob-fluid ${isSignUp ? 'shifted-right' : ''}`} />
                             </div>
 
-                            <button 
+                            <button
                                 type="button"
                                 className={`shifter-mode ${isSignUp ? 'engaged sport' : ''}`}
                                 onClick={() => setIsSignUp(true)}
@@ -208,22 +208,22 @@ const LoginSignupPage = () => {
                         </div>
 
                         <form onSubmit={handleSubmit} className="console-auth-form">
-                             {/* Keep name field structurally rendered with a constant height to prevent layout shifts */}
-                             <div className="console-input-group" style={{ 
-                                 opacity: isSignUp ? 1 : 0, 
-                                 pointerEvents: isSignUp ? 'auto' : 'none', 
-                                 visibility: isSignUp ? 'visible' : 'hidden', 
-                                 marginBottom: '1.25rem',
-                                 transition: 'opacity 0.3s ease, transform 0.3s ease',
-                                 transform: isSignUp ? 'translateY(0)' : 'translateY(-5px)'
-                             }}>
+                            {/* Keep name field structurally rendered with a constant height to prevent layout shifts */}
+                            <div className="console-input-group" style={{
+                                opacity: isSignUp ? 1 : 0,
+                                pointerEvents: isSignUp ? 'auto' : 'none',
+                                visibility: isSignUp ? 'visible' : 'hidden',
+                                marginBottom: '1.25rem',
+                                transition: 'opacity 0.3s ease, transform 0.3s ease',
+                                transform: isSignUp ? 'translateY(0)' : 'translateY(-5px)'
+                            }}>
                                 <label>PILOT FULL NAME</label>
                                 <div className="input-field-wrap">
                                     <User size={16} className="input-icon" />
-                                    <input 
-                                        type="text" 
-                                        placeholder="John Doe" 
-                                        required={isSignUp} 
+                                    <input
+                                        type="text"
+                                        placeholder="John Doe"
+                                        required={isSignUp}
                                         value={name}
                                         onChange={(e) => setName(e.target.value)}
                                     />
@@ -234,10 +234,10 @@ const LoginSignupPage = () => {
                                 <label>REGISTRATION EMAIL</label>
                                 <div className="input-field-wrap">
                                     <Mail size={16} className="input-icon" />
-                                    <input 
-                                        type="email" 
-                                        placeholder="pilot@arihant.com" 
-                                        required 
+                                    <input
+                                        type="email"
+                                        placeholder="pilot@arihant.com"
+                                        required
                                         value={email}
                                         onChange={(e) => setEmail(e.target.value)}
                                     />
@@ -248,16 +248,16 @@ const LoginSignupPage = () => {
                                 <label>AUTHENTICATION CODE</label>
                                 <div className="input-field-wrap">
                                     <Lock size={16} className="input-icon" />
-                                    <input 
-                                        type={showPassword ? "text" : "password"} 
-                                        placeholder="••••••••" 
-                                        required 
+                                    <input
+                                        type={showPassword ? "text" : "password"}
+                                        placeholder="••••••••"
+                                        required
                                         value={password}
                                         onChange={(e) => setPassword(e.target.value)}
                                         style={{ flex: 1, paddingRight: '0.5rem' }}
                                     />
-                                    <button 
-                                        type="button" 
+                                    <button
+                                        type="button"
                                         onClick={() => setShowPassword(!showPassword)}
                                         style={{
                                             background: 'none',
@@ -292,8 +292,8 @@ const LoginSignupPage = () => {
 
                             {/* ENGINE START BUTTON */}
                             <div className="engine-start-container">
-                                <button 
-                                    type="submit" 
+                                <button
+                                    type="submit"
                                     className={`engine-start-btn ${isCranking ? 'cranking' : ''}`}
                                     disabled={isCranking}
                                 >

@@ -68,25 +68,25 @@ const AdminDashboard = () => {
 
                 {/* Dashboard Tabs */}
                 <div className="admin-nav-tabs">
-                    <button 
+                    <button
                         className={`admin-tab-btn ${activeTab === 'overview' ? 'active' : ''}`}
                         onClick={() => setActiveTab('overview')}
                     >
                         <BarChart3 size={18} /> Overview
                     </button>
-                    <button 
+                    <button
                         className={`admin-tab-btn ${activeTab === 'orders' ? 'active' : ''}`}
                         onClick={() => setActiveTab('orders')}
                     >
                         <ClipboardList size={18} /> Order Queue ({orders.filter(o => o.status === 'Pending').length} Alert)
                     </button>
-                    <button 
+                    <button
                         className={`admin-tab-btn ${activeTab === 'inventory' ? 'active' : ''}`}
                         onClick={() => setActiveTab('inventory')}
                     >
                         <Package size={18} /> Inventory Monitor ({lowStockItems.length} Low)
                     </button>
-                    <button 
+                    <button
                         className={`admin-tab-btn ${activeTab === 'enquiries' ? 'active' : ''}`}
                         onClick={() => setActiveTab('enquiries')}
                     >
@@ -161,13 +161,13 @@ const AdminDashboard = () => {
                                                 const y = 220 - height;
                                                 return (
                                                     <g key={i} className="chart-bar-group">
-                                                        <rect 
-                                                            x={x} 
-                                                            y={y} 
-                                                            width="36" 
-                                                            height={height} 
-                                                            rx="4" 
-                                                            fill="url(#barGradient)" 
+                                                        <rect
+                                                            x={x}
+                                                            y={y}
+                                                            width="36"
+                                                            height={height}
+                                                            rx="4"
+                                                            fill="url(#barGradient)"
                                                         />
                                                         <text x={x + 18} y={y - 8} textAnchor="middle" className="chart-val">{bar.sales}</text>
                                                         <text x={x + 18} y="238" textAnchor="middle" className="chart-lbl">{bar.label}</text>
@@ -244,8 +244,8 @@ const AdminDashboard = () => {
                                                 <td>
                                                     <div className="table-action-row">
                                                         {o.status === 'Pending' && (
-                                                            <button 
-                                                                className="action-btn ship-btn" 
+                                                            <button
+                                                                className="action-btn ship-btn"
                                                                 onClick={() => handleUpdateStatus(o.id, 'Shipped')}
                                                                 title="Mark as Shipped"
                                                             >
@@ -253,8 +253,8 @@ const AdminDashboard = () => {
                                                             </button>
                                                         )}
                                                         {o.status === 'Shipped' && (
-                                                            <button 
-                                                                className="action-btn deliver-btn" 
+                                                            <button
+                                                                className="action-btn deliver-btn"
                                                                 onClick={() => handleUpdateStatus(o.id, 'Delivered')}
                                                                 title="Mark as Delivered"
                                                             >
@@ -307,8 +307,8 @@ const AdminDashboard = () => {
                                                         </span>
                                                     </td>
                                                     <td>
-                                                        <button 
-                                                            className="action-btn restock-btn" 
+                                                        <button
+                                                            className="action-btn restock-btn"
                                                             onClick={() => handleRestock(item.part_no)}
                                                         >
                                                             <RefreshCw size={12} /> Restock (+100)
@@ -337,8 +337,8 @@ const AdminDashboard = () => {
                                         </div>
                                         <p className="enq-msg">"{enq.message}"</p>
                                         <div className="enq-footer">
-                                            <button 
-                                                className="btn-primary reply-btn" 
+                                            <button
+                                                className="btn-primary reply-btn"
                                                 onClick={() => alert(`Replying directly to B2B Partner: ${enq.email}`)}
                                             >
                                                 Send Quotation

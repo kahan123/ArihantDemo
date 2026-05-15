@@ -32,18 +32,18 @@ const NotFoundPage = () => {
         <div className="not-found-page">
             <div className="tyre-tracks" />
             <div className="not-found-content">
-                
+
                 {/* GLOWING SPEEDOMETER */}
                 <div className="not-found-dial-wrapper">
                     <div className="dial-glow-ring" />
-                    
+
                     <div className="gauge-outer speedometer-gauge" style={{ width: '240px', height: '240px', position: 'relative' }}>
                         <div className="gauge-dial">
                             {/* Dial Tick Marks */}
                             <svg width="220" height="220" viewBox="0 0 220 220" className="gauge-svg">
                                 <circle cx="110" cy="110" r="95" stroke="#1e293b" strokeWidth="6" fill="none" strokeDasharray="447 150" strokeDashoffset="142" />
                                 <path d="M 177 177 A 95 95 0 0 0 205 110" stroke="var(--primary)" strokeWidth="6" fill="none" />
-                                
+
                                 {/* Numbers around the dial */}
                                 {[0, 100, 200, 300, 400, 450].map((num, i) => {
                                     const angle = -120 + i * 48;
@@ -64,15 +64,15 @@ const NotFoundPage = () => {
                             </div>
 
                             {/* Pointer Needle */}
-                            <div 
-                                className="gauge-needle" 
-                                style={{ 
-                                    height: '80px', 
-                                    top: '30px', 
-                                    left: 'calc(50% - 1.5px)', 
+                            <div
+                                className="gauge-needle"
+                                style={{
+                                    height: '80px',
+                                    top: '30px',
+                                    left: 'calc(50% - 1.5px)',
                                     transform: `rotate(${needleAngle}deg)`,
-                                    transformOrigin: '50% 100%' 
-                                }} 
+                                    transformOrigin: '50% 100%'
+                                }}
                             />
                             <div className="gauge-center-cap" style={{ width: '18px', height: '18px' }} />
                         </div>

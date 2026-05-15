@@ -115,7 +115,7 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading); line-height: 1.2; fon
   padding: 0 2rem; height: var(--nav-height);
 }
 .logo-section a { display: flex; align-items: center; gap: 0.5rem; }
-.logo-img { height: 42px; width: auto; }
+.logo-img { height: 75px; width: auto; }
 .nav-links { display: flex; gap: 0.25rem; }
 .nav-links a {
   padding: 0.5rem 1rem; border-radius: var(--radius-full);
