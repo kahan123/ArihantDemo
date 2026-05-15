@@ -9,18 +9,18 @@ import { setPageTitle } from '../utils/helpers';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-import baseCar from '../assets/BASE.png';
-import backPart from '../assets/back.png';
-import filter1 from '../assets/filter1.png';
-import filter2 from '../assets/filter2.png';
-import filter3 from '../assets/filter3.png';
-import gear1 from '../assets/gear1.png';
-import gear2 from '../assets/gear2.png';
-import gear3 from '../assets/gear3.png';
-import somePart1 from '../assets/somePart1.png';
-import somePart2 from '../assets/somePart2.png';
-import wires from '../assets/wires.png';
-import wires1 from '../assets/wires1.png';
+const baseCar = '/BASE.png';
+const backPart = '/back.png';
+const filter1 = '/filter1.png';
+const filter2 = '/filter2.png';
+const filter3 = '/filter3.png';
+const gear1 = '/gear1.png';
+const gear2 = '/gear2.png';
+const gear3 = '/gear3.png';
+const somePart1 = '/somePart1.png';
+const somePart2 = '/somePart2.png';
+const wires = '/wires.png';
+const wires1 = '/wires1.png';
 
 gsap.registerPlugin(ScrollTrigger);
 

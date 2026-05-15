@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Search, ShoppingCart, Heart, Menu, X, Sun, Moon } from 'lucide-react';
-import logoImage from '../assets/LOGO.png';
+import logoImage from '/LOGO.png';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';

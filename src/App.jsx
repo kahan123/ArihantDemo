@@ -22,16 +22,48 @@ function App() {
     const [isAppMounted, setIsAppMounted] = useState(false);
 
     useEffect(() => {
-        const timer = setTimeout(() => {
-            setFadeAway(true);
-            setIsAppMounted(true); // Mount pages right as the screen begins fading out so their GSAP entrance animations trigger exactly in sync with the fade!
-            const fadeTimer = setTimeout(() => {
-                setIsLoading(false);
-            }, 800);
-            return () => clearTimeout(fadeTimer);
-        }, 1800);
+        // Preload essential assets from the public directory
+        const publicAssets = [
+            '/favicon.png',
+            '/LOGO.png',
+            '/back.png',
+            '/BASE.png',
+            '/filter1.png',
+            '/filter2.png',
+            '/filter3.png',
+            '/gear1.png',
+            '/gear2.png',
+            '/gear3.png',
+            '/somePart1.png',
+            '/somePart2.png',
+            '/wires.png',
+            '/wires1.png',
+        ];
 
-        return () => clearTimeout(timer);
+        const preloadImage = (src) => {
+            return new Promise((resolve) => {
+                const img = new Image();
+                img.src = src;
+                img.onload = resolve;
+                img.onerror = resolve; // Continue even if an asset fails to load
+            });
+        };
+
+        const startTime = Date.now();
+        const minimumLoadingTime = 2000; // Slightly increased for a more premium feel
+
+        Promise.all(publicAssets.map(preloadImage)).then(() => {
+            const elapsedTime = Date.now() - startTime;
+            const remainingTime = Math.max(0, minimumLoadingTime - elapsedTime);
+
+            setTimeout(() => {
+                setFadeAway(true);
+                setIsAppMounted(true);
+                setTimeout(() => {
+                    setIsLoading(false);
+                }, 800);
+            }, remainingTime);
+        });
     }, []);
 
     return (
