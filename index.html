@@ -3,12 +3,17 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/webp" href="/img/icon.webp" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Arihant Auto Mobiles</title>
-    <meta name="description" content="Measure your hose and get the clamp that fits. Clamps, bolts, filters and hoses by size and part number." />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Arihant Auto Mobiles: parts for every corner of the car</title>
+    <meta name="description" content="Clamps, bolts, filters, pipes and badges. Take the car apart, tap the part you need, and order it by size." />
     <meta property="og:title" content="Arihant Auto Mobiles" />
-    <meta property="og:description" content="Measure it. We have the clamp." />
-    <meta name="theme-color" content="#17191b" />
+    <meta property="og:description" content="Take the car apart. Tap the part you need." />
+    <meta name="author" content="Kahan Sanghani" />
+    <meta name="theme-color" content="#0b0f19" />
+    <link rel="preload" as="image" href="/car/whole.webp" />
+    <script>
+      try { document.documentElement.dataset.theme = localStorage.getItem('arihant:theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch { document.documentElement.dataset.theme = 'light'; }
+    </script>
   </head>
   <body>
     <div id="root"></div>

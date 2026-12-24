@@ -1,21 +1,54 @@
 # Arihant Auto Mobiles
 
-A parts store you can measure with. Drag the caliper onto a hose and the clamp that fits closes around it.
+An auto parts store you shop by taking a car apart. It drives in, revs, and bursts into 46 pieces; the 18 kinds of parts the shop sells fly out of the place where they belong. Tap one to see its sizes.
 
-**Try it:** https://arihant-parts.vercel.app
+**Try it:** https://arihant-parts.vercel.app (the sign-in page has a demo shop you can enter as a customer or as the owner)
 
-- **Measure.** 218 clamps are sold by diameter, and the diameter sits inside the part number (`TX M05 B06 62 WH` is 62 mm). The bench reads it out, finds the closest size of each kind and its neighbours, and says so when nothing comes close. No caliper? Type the distance around the hose.
-- **Tighten.** Hold the gauge and the bolt turns, the band closes and the needle runs into the red.
-- **Paste a list.** Write an order like on paper (`25 x HB-M8-25`, `TV M03 B06 79, 2`). Unknown numbers get suggestions and are never guessed.
-- **Order.** Quantities, GST counted in paise, print or save as PDF, copy as text, saved lists for jobs that come back.
-- **404.** It reaches 404.
+## What it does
 
-React 19, Vite, GSAP and hand-written SVG and CSS. No back end: the order lives in your browser and is not sent anywhere. Prices come from an older list.
+- **The exploding car.** Point at a part and a line shows where it sits; the piece it belongs to lights up. One button puts the car back together.
+- **369 parts** in five families, with search by number, size or name (Ctrl K anywhere).
+- **Find your size.** A caliper you drag onto a hose, or type what you measured. Paste a list from WhatsApp and it becomes a cart.
+- **Cart, wish list, checkout, orders** with GST bills, and a road that shows how far the order is. The lists follow the account to every device.
+- **The owner's side.** Sales, orders to pack, stock that runs low, questions from customers. Every number comes from the database.
+- A cockpit to sign in with, light and dark, phone to desktop, keyboard and reduced motion.
+
+## How it is built
+
+| Part | What it is |
+| --- | --- |
+| `src/` | React 19, Vite, GSAP |
+| `src/lib/catalog.js` | The catalogue, search, sizing and bills. The server uses the same file |
+| `server/` | Express 5, PostgreSQL |
+| `api/` | The same Express app as one Vercel function |
+| `tools/car/` | Blender scripts that model the car and the parts, and render every piece |
+
+### How the car comes apart
+
+There is no 3D on the page. `tools/car/car.py` builds the car from numbers in Blender: body panels lofted through cross-sections, an engine, a turbo, wheels, seats. `render_car.py` renders each of the 46 pieces by itself from the same camera, and writes down where every piece would go if it flew 80 cm to the left or one metre up. GSAP then only has to move pictures, so it stays smooth on a phone. All pictures together are 1.8 MB.
+
+```bash
+blender -b -P tools/car/render_car.py -- layers out/layers 2200 120
+blender -b -P tools/car/render_parts.py -- out/parts 900 120
+python tools/car/pack.py out/layers out/parts
+```
+
+### Orders that can't go wrong
+
+- The browser sends part ids and amounts. **Prices come from the server's own catalogue.**
+- Taking stock and saving the order happen in one transaction. `UPDATE … SET qty = qty - 3 WHERE qty >= 3` either works or the whole order is rolled back. A test lets thirty people buy the last ten.
+- Cancelling puts the parts back on the shelf, once.
+- Money is counted in paise, as whole numbers.
+
+## Run it
 
 ```bash
 npm install
+npm run api     # without DATABASE_URL it runs Postgres in memory
 npm run dev
-npm test
+npm test        # 15 tests: the catalogue, and the whole API
 ```
 
-Made by [Kahan Sanghani](https://kahan-sanghani.me).
+`npm run owner -- someone@example.com` gives an account the owner's side of the main shop.
+
+Designed and built by [Kahan Sanghani](https://kahan-sanghani.me).
