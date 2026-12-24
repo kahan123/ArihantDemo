@@ -11,7 +11,9 @@ An auto parts store you shop by taking a car apart. It drives in, revs, and burs
 - **Find your size.** A caliper you drag onto a hose, or type what you measured. Paste a list from WhatsApp and it becomes a cart.
 - **Cart, wish list, checkout, orders** with GST bills, and a road that shows how far the order is. The lists follow the account to every device.
 - **The owner's side.** Sales, orders to pack, stock that runs low, questions from customers. Every number comes from the database.
-- A cockpit to sign in with, light and dark, phone to desktop, keyboard and reduced motion.
+- **Sizes on a ruler.** 130 sizes of one clamp are a strip you pull past a mark, not 130 rows. Or fill in how many you want of each size on one board.
+- **Signing in puts the car back together.** Every field you get right brings the 46 pieces closer; a wrong password shakes them loose.
+- Made for a phone first, with the main places under the thumb. Light and dark, keyboard and reduced motion.
 
 ## How it is built
 

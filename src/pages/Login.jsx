@@ -1,104 +1,95 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
-import { ArrowLeft, Eye, EyeOff, Lock, Mail, Power, Store, User, UserRound } from 'lucide-react';
+import { ArrowLeft, Check, Eye, EyeOff, LoaderCircle, Store, UserRound } from 'lucide-react';
 import gsap from 'gsap';
+import Garage from '../car/Garage.jsx';
 import { api } from '../lib/api.js';
 import { calm } from '../lib/calm.js';
 import { useShop } from '../state.jsx';
-import { readForm, useAction } from '../ui/bits.jsx';
-import Dial, { turn } from '../ui/Dial.jsx';
-import { PORTFOLIO } from '../ui/Footer.jsx';
+import { useAction } from '../ui/bits.jsx';
+import '../login.css';
 
 const homeOf = (user) => (user.role === 'owner' ? '/admin' : '/account');
+const LONG = 8;
+const isEmail = (s) => /^\S+@\S+\.\S+$/.test(s.trim());
 
-/** The cockpit. The rev counter follows your typing, the lights show what is filled in, and the button starts the engine. */
+/** Signing in. The car starts in pieces, and every field you get right brings it closer to whole. */
 export default function Login() {
   const { me, enter } = useShop();
   const go = useNavigate();
   const from = useLocation().state?.from;
   const [isNew, setIsNew] = useState(false);
   const [show, setShow] = useState(false);
-  const [filled, setFilled] = useState({ name: '', email: '', password: '' });
-  const [starting, setStarting] = useState(false);
+  const [caps, setCaps] = useState(false);
+  const [form, setForm] = useState({ name: '', email: '', password: '' });
+  const [busy, setBusy] = useState(''); // which button was pressed
   const { error, setError, run } = useAction();
-  const rpm = useRef();
-  const boost = useRef();
-  const now = useRef({ rpm: 0, boost: 0 });
-  const cabin = useRef();
+  const garage = useRef();
+  const door = useRef();
 
-  const paint = () => {
-    rpm.current?.setAttribute('transform', `rotate(${turn(now.current.rpm / 8000)} 100 100)`);
-    boost.current?.setAttribute('transform', `rotate(${turn(now.current.boost / 30)} 100 100)`);
-    const digits = cabin.current?.querySelectorAll('.dial-value');
-    if (digits?.length) { digits[0].textContent = Math.round(now.current.rpm / 10) * 10; digits[1].textContent = Math.round(now.current.boost); }
-  };
+  const right = { name: form.name.trim().length > 1, email: isEmail(form.email), password: isNew ? form.password.length >= LONG : form.password.length > 0 };
+  const asked = isNew ? ['name', 'email', 'password'] : ['email', 'password'];
+  const built = asked.filter((f) => right[f]).length / asked.length;
+  const short = LONG - form.password.length;
+
   useEffect(() => { document.title = `${isNew ? 'New account' : 'Sign in'}: Arihant Auto Mobiles`; }, [isNew]);
-  // Every key press gives a little throttle; the engine settles back to where the form is.
-  useEffect(() => {
-    if (starting) return undefined;
-    const done = [filled.email.includes('@'), filled.password.length >= 8, !isNew || filled.name].filter(Boolean).length;
-    const idle = (isNew ? 2600 : 900) + done * 700;
-    const move = gsap.timeline({ onUpdate: paint })
-      .to(now.current, { rpm: idle + 900, boost: 6 + done * 7, duration: calm() ? 0 : 0.18, ease: 'power2.out' })
-      .to(now.current, { rpm: idle, boost: 2 + done * 6, duration: calm() ? 0 : 0.8, ease: 'power2.out' });
-    return () => move.kill();
-  }, [filled, isNew, starting]);
+  if (me && !busy) return <Navigate to={from || homeOf(me)} replace />;
 
-  if (me && !starting) return <Navigate to={from || homeOf(me)} replace />;
-
-  /** Cranks while the server answers. Right: it fires up and drives in. Wrong: it stalls. */
-  const ignite = async (work) => {
-    setStarting(true);
-    setError('');
-    const crank = gsap.timeline({ repeat: -1, onUpdate: paint }).to(now.current, { rpm: 420, duration: 0.12 }).to(now.current, { rpm: 1500, duration: 0.1 });
-    const shake = calm() ? null : gsap.to(cabin.current, { x: 2, y: -1, duration: 0.045, repeat: -1, yoyo: true });
-    const least = new Promise((r) => { setTimeout(r, calm() ? 0 : 650); });
+  const ignite = async (which, work) => {
+    setBusy(which);
+    document.activeElement?.blur();
+    const stop = garage.current.crank();
+    const least = new Promise((r) => { setTimeout(r, calm() ? 0 : 500); });
     const session = await run(async () => { const s = await work(); await least; return s; });
-    crank.kill();
-    shake?.kill();
-    gsap.set(cabin.current, { x: 0, y: 0 });
+    stop();
     if (!session) {
-      gsap.to(now.current, { rpm: 0, boost: 0, duration: 0.7, ease: 'power3.in', onUpdate: paint, onComplete: () => setStarting(false) });
+      garage.current.stall();
+      setBusy('');
+      if (!calm()) gsap.fromTo(door.current, { x: 0 }, { keyframes: { x: [0, -9, 8, -5, 3, 0] }, duration: 0.42, ease: 'none', clearProps: 'x' });
+      if (which === 'form') { const box = door.current.querySelector('[name=password]'); box.focus(); box.select(); }
       return;
     }
-    if (!calm()) {
-      await gsap.timeline({ onUpdate: paint }).to(now.current, { rpm: 7900, boost: 29, duration: 0.55, ease: 'power3.in' }).to(cabin.current, { scale: 1.5, autoAlpha: 0, duration: 0.4, ease: 'power3.in' }, 0.4);
-    }
+    await garage.current.leave();
     const user = enter(session);
     go(from || homeOf(user), { replace: true });
   };
   const submit = (e) => {
     e.preventDefault();
-    const form = readForm(e.currentTarget);
-    ignite(() => api('POST', isNew ? '/auth/signup' : '/auth/login', form));
+    const { name, email, password } = form;
+    ignite('form', () => api('POST', isNew ? '/auth/signup' : '/auth/login', isNew ? { name, email, password } : { email, password }));
   };
-  const field = (name, label, Icon, more) => (
-    <label className="dash-field"><span>{label}</span><span className="dash-input"><Icon size={18} /><input name={name} value={filled[name]} onChange={(e) => setFilled({ ...filled, [name]: e.target.value })} required {...more} />{name === 'password' && <button type="button" aria-label={show ? 'Hide password' : 'Show password'} onClick={() => setShow(!show)}>{show ? <EyeOff size={18} /> : <Eye size={18} />}</button>}</span></label>
-  );
-  const lamp = (on, name) => <li className={on ? 'on' : ''}><i />{name}</li>;
+  const swap = (to) => { setIsNew(to); setError(''); };
+  const input = (name) => ({ name, id: `in-${name}`, value: form[name], required: true, readOnly: !!busy, onChange: (e) => { setForm({ ...form, [name]: e.target.value }); setError(''); } });
+  const tick = (name) => <i className={`tick${right[name] ? ' on' : ''}`} aria-hidden="true"><Check size={15} strokeWidth={3} /></i>;
+
   return (
-    <main className="cockpit">
-      <Link to="/" className="cockpit-back"><ArrowLeft size={18} />Back to the shop</Link>
-      <div className="cabin" ref={cabin}>
-        <section className="cluster" aria-hidden="true">
-          <img src="/img/logo.webp" alt="" width="92" height="90" />
-          <div className="dials"><Dial needle={rpm} marks={['0', '1', '2', '3', '4', '5', '6', '7', '8']} unit="rpm" value="0" /><Dial needle={boost} marks={['0', '10', '20', '30']} unit="psi boost" value="0" red={0.8} /></div>
-          <ul className="lamps">{lamp(filled.email.includes('@'), 'Email')}{lamp(filled.password.length >= 8, 'Password')}{lamp(isNew, 'Sport mode')}</ul>
-        </section>
-        <section className="console">
-          <div className={`shifter${isNew ? ' sport' : ''}`} role="group" aria-label="Sign in or make an account"><i /><button type="button" aria-pressed={!isNew} onClick={() => { setIsNew(false); setError(''); }}><b>D</b>Sign in</button><button type="button" aria-pressed={isNew} onClick={() => { setIsNew(true); setError(''); }}><b>S</b>New account</button></div>
-          <h1>{isNew ? 'Build your garage' : 'Start the engine'}</h1>
-          <form onSubmit={submit}>
-            {isNew && field('name', 'Your name', User, { autoComplete: 'name', maxLength: 80 })}
-            {field('email', 'Email', Mail, { type: 'email', autoComplete: 'email' })}
-            {field('password', isNew ? 'Password, 8 characters or more' : 'Password', Lock, { type: show ? 'text' : 'password', autoComplete: isNew ? 'new-password' : 'current-password', minLength: isNew ? 8 : undefined })}
-            {error && <p className="error" role="alert">{error}</p>}
-            <button type="submit" className={`start${starting ? ' on' : ''}`} disabled={starting}><Power size={26} /><span>{starting ? 'Starting' : 'Engine start'}</span></button>
-          </form>
-          <div className="demo-doors"><p>Just looking? Take a demo shop for a drive.</p><div><button type="button" className="btn ghost" disabled={starting} onClick={() => ignite(() => api('POST', '/auth/demo', { role: 'buyer' }))}><UserRound size={18} />As a customer</button><button type="button" className="btn ghost" disabled={starting} onClick={() => ignite(() => api('POST', '/auth/demo', { role: 'owner' }))}><Store size={18} />As the owner</button></div></div>
-        </section>
-      </div>
-      <p className="cockpit-by">Built by <a href={PORTFOLIO} target="_blank" rel="noreferrer">Kahan Sanghani</a></p>
+    <main className={`garage${isNew ? ' new' : ''}`}>
+      <Garage ref={garage} built={built} />
+      <Link to="/" className="garage-back"><ArrowLeft size={19} />Shop</Link>
+      <section className="door" ref={door}>
+        <img className="door-logo" src="/img/logo.webp" alt="Arihant Auto Mobiles" width="92" height="90" />
+        <div className="tabs" role="group" aria-label="Sign in or make an account">
+          <i aria-hidden="true" />
+          <button type="button" aria-pressed={!isNew} disabled={!!busy} onClick={() => swap(false)}>Sign in</button>
+          <button type="button" aria-pressed={isNew} disabled={!!busy} onClick={() => swap(true)}>New account</button>
+        </div>
+        <header><h1>{isNew ? 'Make your account' : 'Welcome back'}</h1><p>{isNew ? 'Your orders, sizes and lists, on every device.' : 'Your orders and lists are where you left them.'}</p></header>
+        <form onSubmit={submit} onKeyUp={(e) => setCaps(!!e.getModifierState?.('CapsLock'))}>
+          {isNew && <div className="line"><label htmlFor="in-name">Your name</label><span><input {...input('name')} autoComplete="name" maxLength={80} enterKeyHint="next" />{tick('name')}</span></div>}
+          <div className="line"><label htmlFor="in-email">Email</label><span><input {...input('email')} type="email" inputMode="email" autoComplete="email" autoCapitalize="none" spellCheck="false" enterKeyHint="next" />{tick('email')}</span></div>
+          <div className="line">
+            <label htmlFor="in-password">Password<small aria-live="polite">{caps ? 'Caps Lock is on' : isNew && form.password && short > 0 ? `${short} more ${short === 1 ? 'character' : 'characters'}` : isNew && !form.password ? `${LONG} characters or more` : ''}</small></label>
+            <span><input {...input('password')} type={show ? 'text' : 'password'} autoComplete={isNew ? 'new-password' : 'current-password'} minLength={isNew ? LONG : undefined} enterKeyHint="go" /><button type="button" aria-label={show ? 'Hide password' : 'Show password'} aria-pressed={show} onClick={() => setShow(!show)}>{show ? <EyeOff size={20} /> : <Eye size={20} />}</button></span>
+          </div>
+          {error && <p className="error" role="alert">{error}</p>}
+          <button type="submit" className="btn big wide" disabled={!!busy}>{busy === 'form' ? <><LoaderCircle className="turning" size={20} />One moment</> : isNew ? 'Create account' : 'Sign in'}</button>
+        </form>
+        <div className="guest">
+          <p>Just looking? No account needed.</p>
+          <button type="button" disabled={!!busy} onClick={() => ignite('buyer', () => api('POST', '/auth/demo', { role: 'buyer' }))}><UserRound size={20} /><span><b>Customer</b>Order something</span></button>
+          <button type="button" disabled={!!busy} onClick={() => ignite('owner', () => api('POST', '/auth/demo', { role: 'owner' }))}><Store size={20} /><span><b>Shop owner</b>See the orders</span></button>
+        </div>
+      </section>
     </main>
   );
 }

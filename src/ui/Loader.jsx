@@ -11,6 +11,7 @@ export default function Loader({ needed, onGone }) {
   const page = useRef();
   const count = useRef();
   useEffect(() => {
+    if (!needed) { onGone(); return undefined; } // only the front page has much to load
     let left = false;
     const shown = { value: 0 };
     const context = gsap.context(() => {
@@ -41,7 +42,7 @@ export default function Loader({ needed, onGone }) {
           .to(page.current, { clipPath: 'inset(0% 100% 0% 0%)', duration: 0.6, ease: 'power3.inOut' }, '-=0.35')
           .set(page.current, { display: 'none' });
       };
-      const pictures = needed ? PICTURES : ['/img/logo.webp'];
+      const pictures = PICTURES;
       let done = 0;
       const tick = () => {
         done += 1;
@@ -54,11 +55,12 @@ export default function Loader({ needed, onGone }) {
         im.decode?.().catch(() => {});
       });
       // At least long enough to see the wheel, at most eight seconds on a bad line.
-      const least = new Promise((r) => { setTimeout(r, needed ? 1700 : 700); });
+      const least = new Promise((r) => { setTimeout(r, 1700); });
       Promise.race([Promise.all([least, ...pictures.map(load)]), new Promise((r) => { setTimeout(r, 8000); })]).then(() => context.add(go));
     }, page);
     return () => { left = true; context.revert(); };
   }, [needed, onGone]);
+  if (!needed) return null;
   return (
     <div className="loader" ref={page} role="status" aria-label="Loading">
       <i className="tyre-track" />

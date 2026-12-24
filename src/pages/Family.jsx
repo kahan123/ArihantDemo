@@ -1,9 +1,10 @@
 import { Navigate, useParams } from 'react-router-dom';
 import { familyBySlug, KINDS } from '../lib/catalog.js';
+import Bay from '../ui/Bay.jsx';
 import { Crumbs, Head, Page } from '../ui/bits.jsx';
 import { CarSpots } from '../ui/Fitment.jsx';
 import Lost from './Lost.jsx';
-import { KindCard } from './Shop.jsx';
+import '../shop.css';
 
 export default function Family() {
   const { family: slug } = useParams();
@@ -17,7 +18,7 @@ export default function Family() {
     <Page title={family.title}>
       <Crumbs path={[['Shop', '/shop'], [family.title]]} />
       <div className="family-hero"><Head sub={family.line}>{family.title}</Head><CarSpots slugs={kinds.map((k) => k.slug)} /></div>
-      <div className="kinds">{kinds.map((k) => <KindCard key={k.slug} kind={k} />)}</div>
+      <ul className="bays">{kinds.map((k) => <Bay key={k.slug} kind={k} />)}</ul>
     </Page>
   );
 }

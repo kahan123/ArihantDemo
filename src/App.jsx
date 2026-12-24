@@ -5,6 +5,7 @@ import Footer from './ui/Footer.jsx';
 import Header from './ui/Header.jsx';
 import Loader from './ui/Loader.jsx';
 import Safe from './ui/Safe.jsx';
+import ThumbBar from './ui/ThumbBar.jsx';
 import Toasts from './ui/Toasts.jsx';
 
 const Shop = lazy(() => import('./pages/Shop.jsx'));
@@ -60,6 +61,7 @@ export default function App() {
         </Suspense>
       </Safe>
       {!bare && <Footer />}
+      {!bare && <ThumbBar />}
       <Toasts />
     </>
   );

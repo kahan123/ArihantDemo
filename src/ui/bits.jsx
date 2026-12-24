@@ -73,7 +73,7 @@ export function Qty({ value, onChange, label, max = 99_999 }) {
 
 /** Throws a copy of a picture into the cart in the header, and the cart catches it. */
 export function flyToCart(img) {
-  const cart = document.querySelector('[data-cart]');
+  const cart = [...document.querySelectorAll('[data-cart]')].find((el) => el.offsetParent !== null || el.getClientRects().length); // the one that shows: top or bottom
   if (!img || !cart || calm()) return;
   const from = img.getBoundingClientRect();
   const to = cart.getBoundingClientRect();
